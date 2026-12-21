@@ -4,7 +4,7 @@ import com.boundless.BoundlessAPI;
 import com.boundless.ability.generic.AOEAbility;
 import com.boundless.util.AOE;
 import com.boundless.util.EffekUtils;
-import com.boundless.util.AnimationManager;
+import com.boundless.client.anims.AnimationManager;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Accessors;

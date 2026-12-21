@@ -1,7 +1,7 @@
 package com.boundless.networking.payloads;
 
 import com.boundless.networking.PayloadRegistry;
-import com.boundless.util.AnimationManager;
+import com.boundless.client.anims.AnimationManager;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.network.RegistryByteBuf;

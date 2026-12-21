@@ -3,6 +3,7 @@ package com.boundless.hero.nobara.technique.abilities;
 
 import com.boundless.BoundlessAPI;
 import com.boundless.ability.TechniqueAbility;
+import com.boundless.client.anims.AnimationManager;
 import com.boundless.hero.nobara.technique.components.ResonanceData;
 import com.boundless.hero.nobara.technique.components.StrawdollComponents;
 import com.boundless.registry.DataComponentRegistry;
@@ -13,7 +14,6 @@ import com.boundless.util.*;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.effect.StatusEffectInstance;
-import net.minecraft.entity.LivingEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;

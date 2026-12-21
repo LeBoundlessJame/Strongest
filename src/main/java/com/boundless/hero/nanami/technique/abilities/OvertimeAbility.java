@@ -3,7 +3,7 @@ package com.boundless.hero.nanami.technique.abilities;
 import com.boundless.BoundlessAPI;
 import com.boundless.ability.TechniqueAbility;
 import com.boundless.hero.nanami.technique.RatioComponents;
-import com.boundless.util.AnimationManager;
+import com.boundless.client.anims.AnimationManager;
 import com.boundless.util.AttackUtils;
 import com.boundless.util.HeroUtils;
 import net.minecraft.entity.LivingEntity;

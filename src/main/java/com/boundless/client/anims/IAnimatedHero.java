@@ -1,11 +1,8 @@
-package com.boundless.util;
+package com.boundless.client.anims;
 
-import dev.kosmx.playerAnim.api.layered.IAnimation;
-import dev.kosmx.playerAnim.api.layered.ModifierLayer;
 import net.minecraft.util.Identifier;
 
-public interface IAnimatedHero {
-    ModifierLayer<IAnimation> boundless_getModAnimation();
+public interface IAnimatedHero { ;
     Identifier boundless$getLastTriggeredAnimation();
     void boundless$setLastTriggeredAnimation(Identifier identifier);
     int boundless$getAnimationPriority(Identifier identifier, int defaultValue);

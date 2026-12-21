@@ -2,6 +2,7 @@ package com.boundless.hero.sukuna.technique.abilities;
 
 import com.boundless.BoundlessAPI;
 import com.boundless.ability.TechniqueAbility;
+import com.boundless.client.anims.AnimationManager;
 import com.boundless.combat.MeleeHitbox;
 import com.boundless.hero.sukuna.technique.components.SukunaComponents;
 import com.boundless.registry.SoundRegistry;
@@ -10,7 +11,6 @@ import com.boundless.util.*;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
-import net.minecraft.entity.LivingEntity;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.MathHelper;

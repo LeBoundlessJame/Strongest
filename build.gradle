@@ -14,8 +14,8 @@ repositories {
 	mavenCentral()
 	maven { url = "https://api.modrinth.com/maven" }
 	maven {
-		name = "KosmX's maven"
-		url = 'https://maven.kosmx.dev/'
+		name = "RedlanceMinecraft"
+		url = uri("https://repo.redlance.org/public")
 	}
 	maven {url 'https://maven.azuredoom.com/mods'}
 	maven {
@@ -49,7 +49,7 @@ dependencies {
 
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
-    modImplementation("dev.kosmx.player-anim:player-animation-lib-fabric:${project.player_anim}")
+	modImplementation "com.zigythebird.playeranim:PlayerAnimationLibFabric:${pal_version}"
     modImplementation "mod.azure.azurelib:azurelib-fabric-${project.minecraft_version}:${project.azurelib_version}"
     modImplementation "curse.maven:aaa-particles-979809:7681854"
     modImplementation "maven.modrinth:architectury-api:13.0.8+fabric"

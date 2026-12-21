@@ -4,7 +4,7 @@ import com.boundless.BoundlessAPI;
 import com.boundless.ability.TechniqueAbility;
 import com.boundless.mechanics.ComboManager;
 import com.boundless.registry.StrongestComponents;
-import com.boundless.util.AnimationManager;
+import com.boundless.client.anims.AnimationManager;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;

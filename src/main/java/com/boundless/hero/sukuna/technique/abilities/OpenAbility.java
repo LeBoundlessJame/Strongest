@@ -5,7 +5,7 @@ import com.boundless.ability.TechniqueAbility;
 import com.boundless.entity.open.OpenEntity;
 import com.boundless.tick.TickScheduler;
 import com.boundless.util.EffekUtils;
-import com.boundless.util.AnimationManager;
+import com.boundless.client.anims.AnimationManager;
 import com.boundless.util.SoundUtils;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;

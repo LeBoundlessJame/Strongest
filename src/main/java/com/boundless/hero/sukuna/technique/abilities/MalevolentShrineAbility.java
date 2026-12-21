@@ -5,7 +5,7 @@ import com.boundless.ability.TechniqueAbility;
 import com.boundless.entity.malevolent_shrine.MalevolentShrineEntity;
 import com.boundless.registry.SoundRegistry;
 import com.boundless.registry.StatusEffectRegistry;
-import com.boundless.util.AnimationManager;
+import com.boundless.client.anims.AnimationManager;
 import com.boundless.util.SoundUtils;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;

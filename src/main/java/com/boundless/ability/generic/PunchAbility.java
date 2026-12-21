@@ -2,6 +2,7 @@ package com.boundless.ability.generic;
 
 import com.boundless.BoundlessAPI;
 import com.boundless.ability.TechniqueAbility;
+import com.boundless.client.anims.AnimationManager;
 import com.boundless.combat.HitEffects;
 import com.boundless.combat.MeleeHitbox;
 import com.boundless.registry.DataComponentRegistry;
@@ -12,7 +13,6 @@ import com.boundless.util.*;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Accessors;
-import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.util.Identifier;

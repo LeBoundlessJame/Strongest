@@ -2,6 +2,7 @@ package com.boundless.hero.sukuna.technique.abilities;
 
 import com.boundless.BoundlessAPI;
 import com.boundless.ability.TechniqueAbility;
+import com.boundless.client.anims.AnimationManager;
 import com.boundless.registry.DataComponentRegistry;
 import com.boundless.util.*;
 import net.minecraft.entity.Entity;

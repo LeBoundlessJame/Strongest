@@ -8,7 +8,7 @@ import com.boundless.tick.TickScheduler;
 import com.boundless.util.ComponentUtils;
 import com.boundless.util.EffekUtils;
 import com.boundless.util.HeroUtils;
-import com.boundless.util.AnimationManager;
+import com.boundless.client.anims.AnimationManager;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
