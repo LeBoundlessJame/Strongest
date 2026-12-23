@@ -20,8 +20,8 @@ public record EvasionServerPayload(String direction) implements CustomPayload {
 
     public static void receive(EvasionServerPayload payload, ServerPlayNetworking.Context context) {
         PlayerEntity player = context.player();
-        String animation = "front_handspring";
-        float animationSpeed = 1.0f;
+        String animation;
+        float animationSpeed;
 
         if (payload.direction.equals("back")) {
             animation = "roll_back";

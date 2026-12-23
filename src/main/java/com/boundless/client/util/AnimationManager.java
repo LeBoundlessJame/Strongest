@@ -51,7 +51,6 @@ public class AnimationManager {
         // TODO Could be cool if we turned on show armor so players can see their outfit, but doesn't look like it works with AzureLib
         // IIRC it does work with GeckoLib but not too sure
         abilityAnimationController.setFirstPersonConfiguration(new FirstPersonConfiguration(true, true, true, true, false));
-        // TODO Probably shouldn't be on for every anim so make it customizable
         abilityAnimationController.setFirstPersonFollowsCamera(firstPersonFollowsCamera);
         abilityAnimationController.setFirstPersonTransitionLength(5);
         abilityAnimationController.replaceAnimationWithFade(AbstractFadeModifier.standardFadeIn(5, EasingType.EASE_IN_OUT_SINE), animation);
