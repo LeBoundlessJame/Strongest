@@ -13,6 +13,7 @@ import net.minecraft.util.Identifier;
 public class SummonShikigamiAbility<T extends TameableEntity & Shikigami> extends TechniqueAbility {
     private EntityType<T> shikigamiType;
     private int cooldown;
+    public int cost;
 
     public SummonShikigamiAbility(EntityType<T> shikigamiType, int cost, int cooldown) {
         this.shikigamiType = shikigamiType;
