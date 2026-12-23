@@ -2,7 +2,6 @@ package com.boundless.hero.todo.technique.abilities;
 
 import com.boundless.BoundlessAPI;
 import com.boundless.ability.TechniqueAbility;
-import com.boundless.client.anims.AnimationManager;
 import com.boundless.combat.MeleeHitbox;
 import com.boundless.registry.SoundRegistry;
 import com.boundless.registry.StrongestComponents;
@@ -25,7 +24,7 @@ public class SuplexAbility extends TechniqueAbility {
     public void activate(LivingEntity user) {
         if (!(user.getWorld().getTime() >= HeroUtils.getHeroStack(user).getOrDefault(ATTACK_END, 0L))) return;
 
-        AnimationManager.playSyncedAnimation(user, BoundlessAPI.id("suplex"), 1.0f, false, true, 3000);
+        AnimationPacketUtils.playSyncedAnimation(user, BoundlessAPI.id("suplex"), 1.0f, false, true, 3000);
 
         List<LivingEntity> targets = new MeleeHitbox(5.0, 180.0).getTargetsInArc(user);
 

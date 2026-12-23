@@ -5,10 +5,10 @@ import com.boundless.ability.TechniqueAbility;
 import com.boundless.entity.nail.NailEntity;
 import com.boundless.registry.DataComponentRegistry;
 import com.boundless.tick.TickScheduler;
+import com.boundless.util.AnimationPacketUtils;
 import com.boundless.util.ComponentUtils;
 import com.boundless.util.EffekUtils;
 import com.boundless.util.HeroUtils;
-import com.boundless.client.anims.AnimationManager;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
@@ -21,7 +21,7 @@ public class TripleNailThrowAbility extends TechniqueAbility {
     public void activate(LivingEntity user) {
         ComponentUtils.incrementInt(DataComponentRegistry.ATTACK_COUNT, user, 1);
         int attackCount = HeroUtils.getHeroStack(user).getOrDefault(DataComponentRegistry.ATTACK_COUNT, 0);
-        AnimationManager.playSyncedAnimation(user, BoundlessAPI.id("dismantle_1"), 1.5f, attackCount % 2 == 0, true, 3000);
+        AnimationPacketUtils.playSyncedAnimation(user, BoundlessAPI.id("dismantle_1"), 1.5f, attackCount % 2 == 0, true, 3000);
 
         List<Float> rotations = List.of(-45f, 0f, 45f);
 

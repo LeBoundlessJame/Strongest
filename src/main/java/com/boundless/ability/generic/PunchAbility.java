@@ -2,7 +2,6 @@ package com.boundless.ability.generic;
 
 import com.boundless.BoundlessAPI;
 import com.boundless.ability.TechniqueAbility;
-import com.boundless.client.anims.AnimationManager;
 import com.boundless.combat.HitEffects;
 import com.boundless.combat.MeleeHitbox;
 import com.boundless.registry.DataComponentRegistry;
@@ -60,7 +59,7 @@ public class PunchAbility extends TechniqueAbility {
         if (!(user.getWorld().getTime() >= HeroUtils.getHeroStack(user).getOrDefault(ATTACK_END, 0L))) return;
 
         preAttackEvent.accept(user);
-        AnimationManager.playSyncedAnimation(user, this.animation, this.animationSpeed, mirrorAnimationProvider.apply(user), true, 3000);
+        AnimationPacketUtils.playSyncedAnimation(user, this.animation, this.animationSpeed, mirrorAnimationProvider.apply(user), true, 3000);
         SoundUtils.playSound(user, this.whiffSound);
 
         TickScheduler.schedule(user.getWorld(), this.impactTick, () -> this.impact(user));

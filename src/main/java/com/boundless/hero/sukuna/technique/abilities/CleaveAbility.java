@@ -2,7 +2,6 @@ package com.boundless.hero.sukuna.technique.abilities;
 
 import com.boundless.BoundlessAPI;
 import com.boundless.ability.TechniqueAbility;
-import com.boundless.client.anims.AnimationManager;
 import com.boundless.combat.MeleeHitbox;
 import com.boundless.hero.sukuna.technique.components.SukunaComponents;
 import com.boundless.registry.SoundRegistry;
@@ -21,7 +20,7 @@ import java.util.List;
 public class CleaveAbility extends TechniqueAbility {
     @Override
     public void activate(LivingEntity user) {
-        AnimationManager.playSyncedAnimation(user, BoundlessAPI.id("cleave"));
+        AnimationPacketUtils.playSyncedAnimation(user, BoundlessAPI.id("cleave"));
         List<LivingEntity> targets = new MeleeHitbox(5.0, 180.0).getTargetsInArc(user);
 
         for (LivingEntity target: targets) {

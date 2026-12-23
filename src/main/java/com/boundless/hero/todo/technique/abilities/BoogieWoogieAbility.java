@@ -3,8 +3,8 @@ package com.boundless.hero.todo.technique.abilities;
 import com.boundless.BoundlessAPI;
 import com.boundless.ability.TechniqueAbility;
 import com.boundless.registry.SoundRegistry;
+import com.boundless.util.AnimationPacketUtils;
 import com.boundless.util.EffekUtils;
-import com.boundless.client.anims.AnimationManager;
 import com.boundless.util.RaycastUtils;
 import com.boundless.util.SoundUtils;
 import net.minecraft.command.argument.EntityAnchorArgumentType;
@@ -45,7 +45,7 @@ public class BoogieWoogieAbility extends TechniqueAbility {
 
     public void clap(LivingEntity user) {
         if (user.getWorld().isClient()) return;
-        AnimationManager.playSyncedAnimation(user, BoundlessAPI.id("clap"), 2.0f, false, true, 3000);
+        AnimationPacketUtils.playSyncedAnimation(user, BoundlessAPI.id("clap"), 2.0f, false, true, 3000);
         SoundUtils.playSound(user, SoundRegistry.CLAP_1, 8, 12);
     }
 

@@ -3,7 +3,7 @@ package com.boundless.hero.nanami.technique.abilities;
 import com.boundless.BoundlessAPI;
 import com.boundless.ability.TechniqueAbility;
 import com.boundless.hero.nanami.technique.RatioComponents;
-import com.boundless.client.anims.AnimationManager;
+import com.boundless.util.AnimationPacketUtils;
 import com.boundless.util.AttackUtils;
 import com.boundless.util.HeroUtils;
 import net.minecraft.entity.LivingEntity;
@@ -16,7 +16,7 @@ public class OvertimeAbility extends TechniqueAbility {
     public void activate(LivingEntity user) {
         AttackUtils.startAttackTimer(user, 77);
         HeroUtils.getHeroStack(user).set(RatioComponents.OVERTIME_ELAPSED, 1);
-        AnimationManager.playSyncedAnimation(user, BoundlessAPI.id("overtime"));
+        AnimationPacketUtils.playSyncedAnimation(user, BoundlessAPI.id("overtime"));
     }
 
     @Override

@@ -2,7 +2,6 @@ package com.boundless.hero.sukuna.technique.abilities;
 
 import com.boundless.BoundlessAPI;
 import com.boundless.ability.TechniqueAbility;
-import com.boundless.client.anims.AnimationManager;
 import com.boundless.registry.DataComponentRegistry;
 import com.boundless.util.*;
 import net.minecraft.entity.Entity;
@@ -18,7 +17,7 @@ public class DismantleAbility extends TechniqueAbility {
     public void activate(LivingEntity user) {
         ComponentUtils.incrementInt(DataComponentRegistry.ATTACK_COUNT, user, 1);
         int attackCount = HeroUtils.getHeroStack(user).getOrDefault(DataComponentRegistry.ATTACK_COUNT, 0);
-        AnimationManager.playSyncedAnimation(user, BoundlessAPI.id("dismantle_1"), 1.5f, attackCount % 2 == 0, true, 3000);
+        AnimationPacketUtils.playSyncedAnimation(user, BoundlessAPI.id("dismantle_1"), 1.5f, attackCount % 2 == 0, true, 3000);
 
         EntityHitResult result = RaycastUtils.raycast(user, 64);
         Entity target = result == null ? RaycastUtils.thickRaycast(user, 64, 1.5f) : result.getEntity();

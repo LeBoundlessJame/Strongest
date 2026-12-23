@@ -3,7 +3,6 @@ package com.boundless.hero.nobara.technique.abilities;
 
 import com.boundless.BoundlessAPI;
 import com.boundless.ability.TechniqueAbility;
-import com.boundless.client.anims.AnimationManager;
 import com.boundless.entity.nail.NailEntity;
 import com.boundless.hero.nobara.technique.components.CursedNailData;
 import com.boundless.hero.nobara.technique.components.StrawdollComponents;
@@ -25,7 +24,7 @@ public class HairpinAbility extends TechniqueAbility {
         ComponentUtils.incrementInt(DataComponentRegistry.ATTACK_COUNT, user, 1);
         int attackCount = HeroUtils.getHeroStack(user).getOrDefault(DataComponentRegistry.ATTACK_COUNT, 0);
 
-        AnimationManager.playSyncedAnimation(user, BoundlessAPI.id("dismantle_1"), 1.5f, attackCount % 2 == 0, true, 3000);
+        AnimationPacketUtils.playSyncedAnimation(user, BoundlessAPI.id("dismantle_1"), 1.5f, attackCount % 2 == 0, true, 3000);
         SoundUtils.playSound(user, SoundRegistry.CLICK, 10, 11);
 
         detonateImpaledNails(user);
