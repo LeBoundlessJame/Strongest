@@ -26,7 +26,7 @@ public class OpenAbility extends TechniqueAbility {
 
         user.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 120, 3, true, false, false));
         SoundUtils.playSound(user, SoundEvents.BLOCK_FIRE_AMBIENT);
-        AnimationPacketUtils.playSyncedAnimation(user, BoundlessAPI.id("open"), true, 5000);
+        AnimationPacketUtils.playSyncedAnimation(user, BoundlessAPI.id("open"), true);
 
         for (int i = 0; i < 20; i++) {
             user.getWorld().addImportantParticle(ParticleTypes.LAVA, user.getX() + Math.cos(i), user.getY(), user.getZ() + Math.sin(i), 0, 0, 0);

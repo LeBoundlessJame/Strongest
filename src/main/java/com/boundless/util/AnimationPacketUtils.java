@@ -14,12 +14,12 @@ public class AnimationPacketUtils {
     /**
      * Plays an animation and sends a packet for multiplayer display
      **/
-    public static void playSyncedAnimation(LivingEntity user, Identifier animation, float speed, boolean mirror, boolean repeatIfPlaying, int priority) {
+    public static void playSyncedAnimation(LivingEntity user, Identifier animation, float speed, boolean mirror, boolean repeatIfPlaying, boolean firstPersonFollowCamera) {
         if (user.getWorld().isClient) return;
 
         if (user instanceof PlayerEntity player) {
             for (ServerPlayerEntity target : PlayerLookup.tracking((ServerWorld) user.getWorld(), new ChunkPos((int) user.getPos().x / 16, (int) user.getPos().z / 16))) {
-                ServerPlayNetworking.send(target, new AnimationPlayPayload(user.getUuid(), animation, speed, mirror, repeatIfPlaying, priority));
+                ServerPlayNetworking.send(target, new AnimationPlayPayload(user.getUuid(), animation, speed, mirror, repeatIfPlaying, firstPersonFollowCamera));
             }
         } else {
             System.out.println("Support for non-player entity animation not yet complete; WIP");
@@ -28,15 +28,15 @@ public class AnimationPacketUtils {
 
     public static void playSyncedAnimation(LivingEntity user, Identifier animation) {
         if (user instanceof PlayerEntity player) {
-            playSyncedAnimation(player, animation, 1.0f, false, true, 1000);
+            playSyncedAnimation(player, animation, 1.0f, false, true, true);
         } else {
             System.out.println("Support for non-player entity animation not yet complete; WIP");
         }
     }
 
-    public static void playSyncedAnimation(LivingEntity user, Identifier animation, boolean repeatIfPlaying, int priority) {
+    public static void playSyncedAnimation(LivingEntity user, Identifier animation, boolean repeatIfPlaying) {
         if (user instanceof PlayerEntity player) {
-            playSyncedAnimation(player, animation, 1.0f, false, repeatIfPlaying, priority);
+            playSyncedAnimation(player, animation, 1.0f, false, repeatIfPlaying, true);
         } else {
             System.out.println("Support for non-player entity animation not yet complete; WIP");
         }

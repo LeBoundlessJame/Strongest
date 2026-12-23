@@ -21,7 +21,7 @@ public class MalevolentShrineAbility extends TechniqueAbility {
         if (user.getWorld().isClient) return;
 
         user.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 20, 2, false, false, false));
-        AnimationPacketUtils.playSyncedAnimation(user, BoundlessAPI.id("domain_expansion_shrine"), 1.0f, true, false, 4000);
+        AnimationPacketUtils.playSyncedAnimation(user, BoundlessAPI.id("domain_expansion_shrine"), 1.0f, true, false, true);
         SoundUtils.playSound(user, SoundEvents.BLOCK_AMETHYST_BLOCK_BREAK);
 
         MalevolentShrineEntity shrine = new MalevolentShrineEntity(user, user.getWorld());

@@ -21,7 +21,6 @@
   },
   "client": [
     "AAADebugPreventionMixin",
-    "AbstractClientPlayerEntityMixin",
     "ArmorInvisibilityMixin",
     "CameraMixin",
     "CameraVisibilityMixin",

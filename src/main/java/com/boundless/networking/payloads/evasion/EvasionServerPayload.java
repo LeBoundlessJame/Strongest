@@ -2,7 +2,6 @@ package com.boundless.networking.payloads.evasion;
 
 import com.boundless.BoundlessAPI;
 import com.boundless.networking.PayloadRegistry;
-import com.boundless.client.anims.AnimationManager;
 import com.boundless.util.AnimationPacketUtils;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.entity.player.PlayerEntity;
@@ -32,7 +31,7 @@ public record EvasionServerPayload(String direction) implements CustomPayload {
             animationSpeed = player.isOnGround() ? 1.75f : 1.0f;
         }
 
-        AnimationPacketUtils.playSyncedAnimation(player, BoundlessAPI.id(animation), animationSpeed, false, true, 9999);
+        AnimationPacketUtils.playSyncedAnimation(player, BoundlessAPI.id(animation), animationSpeed, false, true, true);
         float groundRollDist = 1.5f;
         float rollDistMultiplier = player.isOnGround() ? groundRollDist : groundRollDist / 2;
 

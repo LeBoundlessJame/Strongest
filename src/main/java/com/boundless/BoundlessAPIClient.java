@@ -6,7 +6,7 @@ import com.boundless.networking.PayloadRegistry;
 import com.boundless.registry.ArmorRenderRegistry;
 import com.boundless.registry.EntityRenderRegistry;
 import com.boundless.registry.KeybindRegistry;
-import com.boundless.client.anims.AnimationManager;
+import com.boundless.client.util.AnimationManager;
 import net.fabricmc.api.ClientModInitializer;
 
 public class BoundlessAPIClient implements ClientModInitializer {

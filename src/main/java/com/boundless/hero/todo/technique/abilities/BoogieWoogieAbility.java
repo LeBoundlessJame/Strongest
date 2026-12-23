@@ -45,7 +45,7 @@ public class BoogieWoogieAbility extends TechniqueAbility {
 
     public void clap(LivingEntity user) {
         if (user.getWorld().isClient()) return;
-        AnimationPacketUtils.playSyncedAnimation(user, BoundlessAPI.id("clap"), 2.0f, false, true, 3000);
+        AnimationPacketUtils.playSyncedAnimation(user, BoundlessAPI.id("clap"), 2.0f, false, true, true);
         SoundUtils.playSound(user, SoundRegistry.CLAP_1, 8, 12);
     }
 

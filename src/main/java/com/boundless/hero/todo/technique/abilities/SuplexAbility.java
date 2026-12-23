@@ -24,7 +24,7 @@ public class SuplexAbility extends TechniqueAbility {
     public void activate(LivingEntity user) {
         if (!(user.getWorld().getTime() >= HeroUtils.getHeroStack(user).getOrDefault(ATTACK_END, 0L))) return;
 
-        AnimationPacketUtils.playSyncedAnimation(user, BoundlessAPI.id("suplex"), 1.0f, false, true, 3000);
+        AnimationPacketUtils.playSyncedAnimation(user, BoundlessAPI.id("suplex"), 1.0f, false, true, true);
 
         List<LivingEntity> targets = new MeleeHitbox(5.0, 180.0).getTargetsInArc(user);
 

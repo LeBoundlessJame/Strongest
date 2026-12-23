@@ -59,7 +59,7 @@ public class PunchAbility extends TechniqueAbility {
         if (!(user.getWorld().getTime() >= HeroUtils.getHeroStack(user).getOrDefault(ATTACK_END, 0L))) return;
 
         preAttackEvent.accept(user);
-        AnimationPacketUtils.playSyncedAnimation(user, this.animation, this.animationSpeed, mirrorAnimationProvider.apply(user), true, 3000);
+        AnimationPacketUtils.playSyncedAnimation(user, this.animation, this.animationSpeed, mirrorAnimationProvider.apply(user), true, true);
         SoundUtils.playSound(user, this.whiffSound);
 
         TickScheduler.schedule(user.getWorld(), this.impactTick, () -> this.impact(user));
