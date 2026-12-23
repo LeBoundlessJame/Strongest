@@ -21,13 +21,15 @@ public abstract class TechniqueAbility {
 
         if (this.getCost(user) > 0 && !isCreative) CursedEnergyManager.addCursedEnergy(user, -this.getCost(user));
         CooldownManager.setAbilityCooldownIfHigher(user, this.getId(), this.getCooldown(user));
-        CooldownManager.setAbilityDuration(user, getDuration(user));
+        if (!canUseAlongsideAtTheSameTimeAsOtherAbilities())
+            CooldownManager.setAbilityDuration(user, getDuration(user));
     }
 
     public boolean canActivate(LivingEntity user) {
         boolean isCreative = user instanceof PlayerEntity player && player.isCreative();
 
-        return !CooldownManager.isOnCooldown(user, this.getId()) && !CooldownManager.isBusy(user)
+        return !CooldownManager.isOnCooldown(user, this.getId())
+                && (canUseAlongsideAtTheSameTimeAsOtherAbilities() && !CooldownManager.isBusy(user))
                 && (this.getCost(user) == 0 || isCreative || CursedEnergyManager.getCursedEnergy(user) >= this.getCost(user))
                 && !user.hasStatusEffect(StatusEffectRegistry.STUN);
     }
@@ -43,6 +45,15 @@ public abstract class TechniqueAbility {
      */
     public int getDuration(LivingEntity user) {
         return 1;
+    }
+
+    /**
+     * When true makes it so that this ability can be used even if another one is active.
+     * The idea is that some abilities are very minor, like for example a skill check that makes your next attack stronger.
+     * So since these kinds of abilities don't have their own player animations it's fine for them to be able to trigger on top of other abilities.
+     */
+    public boolean canUseAlongsideAtTheSameTimeAsOtherAbilities() {
+        return false;
     }
 
     public int getCost(LivingEntity user) {
