@@ -2,7 +2,7 @@ package com.boundless.hero.nobara.technique.abilities;
 
 
 import com.boundless.BoundlessAPI;
-import com.boundless.ability.TechniqueAbility;
+import com.boundless.ability.Ability;
 import com.boundless.hero.nobara.technique.components.ResonanceData;
 import com.boundless.hero.nobara.technique.components.StrawdollComponents;
 import com.boundless.registry.DataComponentRegistry;
@@ -13,7 +13,6 @@ import com.boundless.util.*;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.effect.StatusEffectInstance;
-import net.minecraft.entity.LivingEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
@@ -24,7 +23,7 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.UUID;
 
-public class ResonanceAbility extends TechniqueAbility {
+public class ResonanceAbility extends Ability {
     @Override
     public void activate(LivingEntity user) {
         ComponentUtils.incrementInt(DataComponentRegistry.ATTACK_COUNT, user, 1);

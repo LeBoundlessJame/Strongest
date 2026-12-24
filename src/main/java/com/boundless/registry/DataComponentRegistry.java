@@ -2,7 +2,7 @@ package com.boundless.registry;
 
 import com.boundless.BoundlessAPI;
 import com.boundless.ability.components.KeybindHoldData;
-import com.boundless.loadouts.TechniqueLoadoutComponent;
+import com.boundless.loadouts.AbilityLoadoutComponent;
 import com.mojang.serialization.Codec;
 import net.minecraft.component.ComponentType;
 import net.minecraft.registry.Registries;
@@ -14,11 +14,10 @@ import java.util.function.UnaryOperator;
 
 // Todo: Clean this up!!
 public class DataComponentRegistry {
-    public static ComponentType<TechniqueLoadoutComponent> TECHNIQUE_LOADOUT = registerComponent("technique_loadout", builder -> ComponentType.<TechniqueLoadoutComponent>builder().codec(TechniqueLoadoutComponent.CODEC));
+    public static ComponentType<AbilityLoadoutComponent> ABILITY_LOADOUT = registerComponent("ability_loadout", builder -> ComponentType.<AbilityLoadoutComponent>builder().codec(AbilityLoadoutComponent.CODEC));
     public static ComponentType<Integer> CURSED_ENERGY = registerComponent("cursed_energy", builder -> ComponentType.<Integer>builder().codec(Codec.INT));
     public static ComponentType<Integer> CURSED_ENERGY_MAX = registerComponent("cursed_energy_max", builder -> ComponentType.<Integer>builder().codec(Codec.INT));
 
-    public static final ComponentType<Map<String, Identifier>> ABILITY_LOADOUT = registerComponent("ability_loadout", builder -> ComponentType.<Map<String, Identifier>>builder().codec(Codec.unboundedMap(Codec.STRING, Identifier.CODEC)));
     public static final ComponentType<Map<Identifier, Long>> COOLDOWN_DATA = registerComponent("cooldown_data", builder -> ComponentType.<Map<Identifier, Long>>builder().codec(Codec.unboundedMap(Identifier.CODEC, Codec.LONG)));
     public static ComponentType<Long> ATTACK_START = registerComponent("attack_start", builder -> ComponentType.<Long>builder().codec(Codec.LONG));
     public static ComponentType<Long> ATTACK_END = registerComponent("attack_end", builder -> ComponentType.<Long>builder().codec(Codec.LONG));

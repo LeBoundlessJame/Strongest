@@ -1,7 +1,7 @@
 package com.boundless.hero.sukuna.technique.abilities;
 
 import com.boundless.BoundlessAPI;
-import com.boundless.ability.TechniqueAbility;
+import com.boundless.ability.Ability;
 import com.boundless.combat.MeleeHitbox;
 import com.boundless.hero.sukuna.technique.components.SukunaComponents;
 import com.boundless.registry.SoundRegistry;
@@ -10,7 +10,6 @@ import com.boundless.util.*;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
-import net.minecraft.entity.LivingEntity;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.MathHelper;
@@ -18,7 +17,7 @@ import net.minecraft.util.math.Vec3d;
 
 import java.util.List;
 
-public class CleaveAbility extends TechniqueAbility {
+public class CleaveAbility extends Ability {
     @Override
     public void activate(LivingEntity user) {
         AnimationManager.playSyncedAnimation(user, BoundlessAPI.id("cleave"));

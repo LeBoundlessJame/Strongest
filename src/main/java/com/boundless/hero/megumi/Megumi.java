@@ -10,13 +10,13 @@ import com.boundless.hero.megumi.technique.TenShadowsAttributes;
 import com.boundless.hero.megumi.technique.TenShadowsComponents;
 import com.boundless.hero.megumi.technique.TenShadowsTechnique;
 import com.boundless.loadouts.AbilityKey;
-import com.boundless.loadouts.TechniqueLoadout;
+import com.boundless.loadouts.AbilityLoadout;
 
 public class Megumi extends Hero {
     public Megumi() {
         TenShadowsComponents.initialize();
 
-        TechniqueLoadout loadout = TechniqueLoadout.builder()
+        AbilityLoadout loadout = AbilityLoadout.builder()
                 .ability(AbilityKey.ABILITY_FOUR, TenShadowsTechnique.TOGGLE_SHIKIGAMI_ORDERS_MENU)
                 .ability(AbilityKey.ATTACK, TenShadowsAbilityResolver::getLeftClickAbility, TenShadowsTechnique.SHIKIGAMI_ORDER_LEFT.getId(), CombatAbilities.PUNCH.getId())
                 .ability(AbilityKey.USE, TenShadowsAbilityResolver::getRightClickAbility, TenShadowsTechnique.SHIKIGAMI_ORDER_RIGHT.getId(), TenShadowsTechnique.GAMA_GRAPPLE.getId(), CombatAbilities.ROUNDHOUSE_KICK.getId())
@@ -28,7 +28,7 @@ public class Megumi extends Hero {
 
         this.heroData = HeroData.builder()
                 .name("megumi")
-                .defaultTechniqueLoadout(loadout)
+                .defaultAbilityLoadout(loadout)
                 .attributes(TenShadowsAttributes.ATTRIBUTES)
                 .tickHandler(Hero::heroSprintHandler)
                 .modelIdentifier(BoundlessAPI.modelID("megumi"))

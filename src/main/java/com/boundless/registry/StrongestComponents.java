@@ -1,7 +1,5 @@
 package com.boundless.registry;
 
-import com.boundless.ability.TechniqueAbility;
-import com.boundless.hero.megumi.technique.abilities.ShikigamiOrdersMenuAbility;
 import com.mojang.serialization.Codec;
 import net.minecraft.component.ComponentType;
 

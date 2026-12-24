@@ -1,7 +1,7 @@
 package com.boundless.ability.generic;
 
 import com.boundless.BoundlessAPI;
-import com.boundless.ability.TechniqueAbility;
+import com.boundless.ability.Ability;
 import com.boundless.combat.HitEffects;
 import com.boundless.registry.SoundRegistry;
 import com.boundless.tick.TickScheduler;
@@ -10,7 +10,6 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Accessors;
 import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.LivingEntity;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.Vec3d;
 
@@ -18,7 +17,7 @@ import java.util.List;
 import java.util.function.BiConsumer;
 
 @Getter @Setter @Accessors(chain = true)
-public class AOEAbility extends TechniqueAbility implements AOE {
+public class AOEAbility extends Ability implements AOE {
     private Identifier animation;
     private float damage;
     private int impactTick = 10;

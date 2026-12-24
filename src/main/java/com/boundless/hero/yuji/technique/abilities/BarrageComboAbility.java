@@ -1,7 +1,7 @@
 package com.boundless.hero.yuji.technique.abilities;
 
 import com.boundless.BoundlessAPI;
-import com.boundless.ability.TechniqueAbility;
+import com.boundless.ability.Ability;
 import com.boundless.mechanics.ComboManager;
 import com.boundless.registry.StrongestComponents;
 import com.boundless.util.AnimationManager;
@@ -9,7 +9,7 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 
-public class BarrageComboAbility extends TechniqueAbility {
+public class BarrageComboAbility extends Ability {
     public String target = "LLLRR";
 
     @Override

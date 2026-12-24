@@ -1,7 +1,7 @@
 package com.boundless.hero.sukuna.technique.abilities;
 
 import com.boundless.BoundlessAPI;
-import com.boundless.ability.TechniqueAbility;
+import com.boundless.ability.Ability;
 import com.boundless.entity.malevolent_shrine.MalevolentShrineEntity;
 import com.boundless.registry.SoundRegistry;
 import com.boundless.registry.StatusEffectRegistry;
@@ -15,7 +15,7 @@ import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.Vec3d;
 
-public class MalevolentShrineAbility extends TechniqueAbility {
+public class MalevolentShrineAbility extends Ability {
     @Override
     public void activate(LivingEntity user) {
         if (user.getWorld().isClient) return;

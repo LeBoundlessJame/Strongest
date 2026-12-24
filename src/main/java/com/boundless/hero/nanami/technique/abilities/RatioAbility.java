@@ -1,10 +1,10 @@
 package com.boundless.hero.nanami.technique.abilities;
 
 import com.boundless.BoundlessAPI;
-import com.boundless.ability.TechniqueAbility;
+import com.boundless.ability.Ability;
 import com.boundless.hero.nanami.technique.RatioComponents;
 import com.boundless.hero.nanami.technique.RatioSkillcheck;
-import com.boundless.mechanics.CooldownManager;
+import com.boundless.mechanics.AbilityManager;
 import com.boundless.registry.ItemRegistry;
 import com.boundless.util.HeroUtils;
 import net.minecraft.entity.LivingEntity;
@@ -12,7 +12,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 
-public class RatioAbility extends TechniqueAbility {
+public class RatioAbility extends Ability {
     @Override
     public void activate(LivingEntity user) {
         if (user.getWorld().isClient) return;
@@ -33,7 +33,7 @@ public class RatioAbility extends TechniqueAbility {
         }
 
         stack.remove(RatioComponents.RATIO_SKILLCHECK);
-        CooldownManager.setAbilityCooldownIfHigher(user, this.getId(), 200);
+        AbilityManager.setAbilityCooldownIfHigher(user, this.getId(), 200);
     }
 
     @Override

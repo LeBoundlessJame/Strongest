@@ -1,7 +1,6 @@
 package com.boundless;
 
 import com.boundless.ability.Grab;
-import com.boundless.combat.CombatAbilities;
 import com.boundless.networking.PayloadRegistry;
 import com.boundless.registry.*;
 import com.boundless.tick.TickScheduler;
@@ -33,7 +32,6 @@ public class BoundlessAPI implements ModInitializer {
 		ItemGroupRegistry.initialize();
 		AttributeRegistry.initialize();
 		AbilityRegistry.initialize();
-		TechniqueAbilityRegistry.initialize();
         DamageTypeRegistry.initialize();
         StrongestComponents.initialize();
         GameRulesRegistry.initialize();

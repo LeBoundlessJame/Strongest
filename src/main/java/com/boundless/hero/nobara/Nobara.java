@@ -8,16 +8,14 @@ import com.boundless.hero.api.Hero;
 import com.boundless.hero.api.HeroData;
 import com.boundless.hero.nobara.technique.StrawdollTechnique;
 import com.boundless.hero.nobara.technique.components.StrawdollComponents;
-import com.boundless.hero.sukuna.technique.SukunaTechnique;
-import com.boundless.hero.sukuna.technique.components.SukunaComponents;
 import com.boundless.loadouts.AbilityKey;
-import com.boundless.loadouts.TechniqueLoadout;
+import com.boundless.loadouts.AbilityLoadout;
 
 public class Nobara extends Hero {
     public Nobara() {
         StrawdollComponents.initialize();
 
-        TechniqueLoadout loadout = TechniqueLoadout.builder()
+        AbilityLoadout loadout = AbilityLoadout.builder()
                 .ability(AbilityKey.ABILITY_ONE, StrawdollTechnique.HAIRPIN)
                 .ability(AbilityKey.ABILITY_TWO, StrawdollTechnique.RESONANCE)
                 .ability(AbilityKey.ABILITY_THREE, StrawdollTechnique.THROW_NAIL)
@@ -28,7 +26,7 @@ public class Nobara extends Hero {
 
         this.heroData = HeroData.builder()
                 .name("nobara")
-                .defaultTechniqueLoadout(loadout)
+                .defaultAbilityLoadout(loadout)
                 .tickHandler(Hero::heroSprintHandler)
                 .modelIdentifier(BoundlessAPI.modelID("yuji"))
                 .textureIdentifier(BoundlessAPI.textureID("sukuna"))

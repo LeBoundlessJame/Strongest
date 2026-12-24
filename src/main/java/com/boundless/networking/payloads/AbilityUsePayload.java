@@ -16,7 +16,7 @@ public record AbilityUsePayload(Identifier abilityID) implements CustomPayload {
             AbilityUsePayload::new);
 
     public static void receive(AbilityUsePayload payload, ServerPlayNetworking.Context context) {
-        AbilityManager.checkAndUseTechniqueAbility(context.player(), payload.abilityID);
+        AbilityManager.checkAndUseAbility(context.player(), payload.abilityID);
     }
 
     @Override

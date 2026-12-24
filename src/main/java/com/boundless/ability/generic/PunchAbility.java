@@ -1,7 +1,7 @@
 package com.boundless.ability.generic;
 
 import com.boundless.BoundlessAPI;
-import com.boundless.ability.TechniqueAbility;
+import com.boundless.ability.Ability;
 import com.boundless.combat.HitEffects;
 import com.boundless.combat.MeleeHitbox;
 import com.boundless.registry.DataComponentRegistry;
@@ -12,7 +12,6 @@ import com.boundless.util.*;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Accessors;
-import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.util.Identifier;
@@ -26,7 +25,7 @@ import java.util.function.Function;
 import static com.boundless.registry.DataComponentRegistry.ATTACK_END;
 
 @Getter @Setter @Accessors(chain = true)
-public class PunchAbility extends TechniqueAbility {
+public class PunchAbility extends Ability {
     private Identifier abilityId;
 
     private int impactTick = 2;

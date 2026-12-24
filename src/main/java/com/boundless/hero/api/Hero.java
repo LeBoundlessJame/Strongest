@@ -1,12 +1,8 @@
 package com.boundless.hero.api;
 
 import com.boundless.BoundlessAPI;
-import com.boundless.ability.Ability;
-import com.boundless.ability.AbilityLoadout;
-import com.boundless.ability.HeldAbility;
 import com.boundless.mechanics.CursedEnergyManager;
 import com.boundless.mechanics.HealthManager;
-import com.boundless.registry.AbilityRegistry;
 import com.boundless.registry.DataComponentRegistry;
 import com.boundless.registry.HeroRegistry;
 import com.boundless.util.HeroUtils;
@@ -17,42 +13,18 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.Map;
 
 public abstract class Hero {
     @Getter
     ArrayList<Item> armorSet;
     @Getter
     public HeroData heroData;
-    @Getter
-    public LinkedHashMap<String, AbilityLoadout> ABILITY_LOADOUTS = new LinkedHashMap<>();
-    @Getter
-    public static ArrayList<HeldAbility> HELD_ABILITIES = new ArrayList<>();
 
     public void registerHero() {
         this.armorSet = RegistryUtils.registerHero(this);
 
-        if (!ABILITY_LOADOUTS.isEmpty()) {
-            for (AbilityLoadout loadout : ABILITY_LOADOUTS.values()) {
-                for (Map.Entry<String, Ability> abilityEntry : loadout.getAbilities().entrySet()) {
-                    Ability ability = abilityEntry.getValue();
-                    if (!AbilityRegistry.ABILITIES.containsKey(ability.getAbilityID())) {
-                        BoundlessAPI.LOGGER.info("Registered " + ability.getAbilityID() + " ability");
-                    }
-                    AbilityRegistry.ABILITIES.putIfAbsent(ability.getAbilityID(), abilityEntry.getValue());
-                }
-
-                for (Ability ability: loadout.getAbilities().values()) {
-                    if (ability instanceof HeldAbility heldAbility) {
-                        HELD_ABILITIES.add(heldAbility);
-                    }
-                }
-            }
-        }
-
         HeroRegistry.HEROES.add(this);
-        BoundlessAPI.LOGGER.info("Registered " + this.heroData.getName());
+        BoundlessAPI.LOGGER.info("Registered {}", this.heroData.getName());
     }
 
     public static void heroSprintHandler(PlayerEntity player) {
