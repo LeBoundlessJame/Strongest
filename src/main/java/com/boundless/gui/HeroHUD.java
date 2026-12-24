@@ -1,12 +1,12 @@
 package com.boundless.gui;
 
 import com.boundless.ability.AbilityEntry;
-import com.boundless.ability.TechniqueAbility;
-import com.boundless.loadouts.TechniqueLoadout;
-import com.boundless.mechanics.CooldownManager;
+import com.boundless.ability.Ability;
+import com.boundless.loadouts.AbilityLoadout;
+import com.boundless.mechanics.AbilityManager;
 import com.boundless.registry.ShaderRegistry;
 import com.boundless.registry.StatusEffectRegistry;
-import com.boundless.registry.TechniqueAbilityRegistry;
+import com.boundless.registry.AbilityRegistry;
 import com.boundless.util.HeroUtils;
 import com.boundless.util.KeybindingUtils;
 import com.boundless.util.ShaderAccessor;
@@ -70,12 +70,12 @@ public class HeroHUD {
     public static void renderKeybindAbilities(MinecraftClient client, DrawContext context) {
         if (client.player == null) return;
 
-        TechniqueLoadout loadout = HeroUtils.getTechniqueLoadout(client.player);
+        AbilityLoadout loadout = HeroUtils.getAbilityLoadout(client.player);
         int offset = 1;
 
         for (AbilityEntry entry: loadout.getAbilities()) {
             Identifier abilityId = entry.getAbilityId(client.player);
-            TechniqueAbility ability = TechniqueAbilityRegistry.getAbilityFromID(abilityId);
+            Ability ability = AbilityRegistry.getAbilityFromID(abilityId);
 
             if (ability == null) continue;
 
@@ -89,7 +89,7 @@ public class HeroHUD {
                 boundKey = KeybindingUtils.getKeyBindingFromTranslation(entry.key().getTranslationKey()).getBoundKeyLocalizedText().getString();
             }
 
-            renderKeybindAbility(client, context, offset, boundKey, displayText, (int) CooldownManager.getRemainingCooldownTicks(client.player, abilityId));
+            renderKeybindAbility(client, context, offset, boundKey, displayText, (int) AbilityManager.getRemainingCooldownTicks(client.player, abilityId));
             offset++;
         }
     }

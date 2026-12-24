@@ -1,11 +1,10 @@
 package com.boundless.hero.api;
 
 import com.boundless.BoundlessAPI;
-import com.boundless.ability.AbilityLoadout;
 import com.boundless.combat.AttackModifier;
 import com.boundless.entity.hero_action.HeroActionEntity;
 import com.boundless.hero.armor.HeroArmorRenderer;
-import com.boundless.loadouts.TechniqueLoadout;
+import com.boundless.loadouts.AbilityLoadout;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.Singular;
@@ -38,8 +37,6 @@ public class HeroData {
     @Singular
     private final List<Consumer<MinecraftClient>> clientTickEvents;
 
-    private AbilityLoadout defaultAbilityLoadout;
-
     @Builder.Default
     private final Identifier textureIdentifier = BoundlessAPI.textureID("hero");
     @Builder.Default
@@ -58,7 +55,7 @@ public class HeroData {
 
     private final Function<ItemStack, List<Text>> customTooltips;
 
-    private TechniqueLoadout defaultTechniqueLoadout;
+    private AbilityLoadout defaultAbilityLoadout;
 
     @Builder.Default
     private final int maxCursedEnergy = 0;

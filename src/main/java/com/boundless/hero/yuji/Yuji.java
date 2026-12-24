@@ -10,13 +10,13 @@ import com.boundless.hero.yuji.technique.YujiAttributes;
 import com.boundless.hero.yuji.technique.YujiComponents;
 import com.boundless.hero.yuji.technique.YujiTechnique;
 import com.boundless.loadouts.AbilityKey;
-import com.boundless.loadouts.TechniqueLoadout;
+import com.boundless.loadouts.AbilityLoadout;
 
 public class Yuji extends Hero {
     public Yuji() {
         YujiComponents.initialize();
 
-        TechniqueLoadout loadout = TechniqueLoadout.builder()
+        AbilityLoadout loadout = AbilityLoadout.builder()
                 .ability(AbilityKey.ATTACK, CombatAbilities.PUNCH)
                 .ability(AbilityKey.ABILITY_ONE, YujiTechnique::kickAbilityResolver)
                 .ability(AbilityKey.ABILITY_TWO, YujiTechnique.DIVERGENT_FIST)
@@ -24,7 +24,7 @@ public class Yuji extends Hero {
 
         this.heroData = HeroData.builder()
                 .name("yuji")
-                .defaultTechniqueLoadout(loadout)
+                .defaultAbilityLoadout(loadout)
                 .attributes(YujiAttributes.ATTRIBUTES)
                 .tickHandler(Hero::heroSprintHandler)
                 .modelIdentifier(BoundlessAPI.modelID("yuji"))

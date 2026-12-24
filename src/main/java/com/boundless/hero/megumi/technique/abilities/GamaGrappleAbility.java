@@ -1,7 +1,7 @@
 package com.boundless.hero.megumi.technique.abilities;
 
 import com.boundless.BoundlessAPI;
-import com.boundless.ability.TechniqueAbility;
+import com.boundless.ability.Ability;
 import com.boundless.entity.gama.GamaEntity;
 import com.boundless.entity.grapple.GrappleEntity;
 import com.boundless.util.RaycastUtils;
@@ -11,7 +11,7 @@ import net.minecraft.util.Identifier;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.Vec3d;
 
-public class GamaGrappleAbility extends TechniqueAbility {
+public class GamaGrappleAbility extends Ability {
     @Override
     public void activate(LivingEntity user) {
         if (user.getWorld().isClient) return;

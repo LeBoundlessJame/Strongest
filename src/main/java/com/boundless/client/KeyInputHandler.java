@@ -1,7 +1,7 @@
 package com.boundless.client;
 
 import com.boundless.loadouts.AbilityKey;
-import com.boundless.loadouts.TechniqueLoadout;
+import com.boundless.loadouts.AbilityLoadout;
 import com.boundless.mechanics.AbilityManager;
 import com.boundless.networking.payloads.AbilityUsePayload;
 import com.boundless.util.HeroUtils;
@@ -19,7 +19,7 @@ public class KeyInputHandler {
         ClientTickEvents.START_CLIENT_TICK.register(client -> {
             if (client.player == null || client.currentScreen != null || !HeroUtils.isHero(client.player)) return;
 
-            TechniqueLoadout loadout = HeroUtils.getTechniqueLoadout(client.player);
+            AbilityLoadout loadout = HeroUtils.getAbilityLoadout(client.player);
 
             if (loadout == null) return;
 
@@ -29,14 +29,14 @@ public class KeyInputHandler {
         });
     }
 
-    private static void inputLogic(MinecraftClient client, AbilityKey abilityKey, TechniqueLoadout loadout) {
+    private static void inputLogic(MinecraftClient client, AbilityKey abilityKey, AbilityLoadout loadout) {
         KeyBinding key = KeybindingUtils.getKeyBindingFromTranslation(abilityKey.getTranslationKey());
         if (key == null || !isKeybindingPressed(key)) return;
 
         Identifier abilityID = loadout.getAbilityId(abilityKey, client.player);
         if (abilityID == null) return;
 
-        if (!AbilityManager.checkAndUseTechniqueAbility(client.player, abilityID)) {
+        if (!AbilityManager.checkAndUseAbility(client.player, abilityID)) {
             return;
         }
 

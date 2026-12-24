@@ -1,14 +1,14 @@
 package com.boundless.hero.yuji.technique.abilities;
 
 import com.boundless.BoundlessAPI;
-import com.boundless.ability.TechniqueAbility;
+import com.boundless.ability.Ability;
 import com.boundless.hero.yuji.technique.YujiComponents;
 import com.boundless.util.HeroUtils;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 
-public class DivergentFistAbility extends TechniqueAbility {
+public class DivergentFistAbility extends Ability {
     @Override
     public void activate(LivingEntity user) {
         HeroUtils.getHeroStack(user).set(YujiComponents.DIVERGENCE_ACTIVE, true);

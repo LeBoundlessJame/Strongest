@@ -1,26 +1,42 @@
 package com.boundless.ability;
 
-import lombok.Builder;
-import lombok.Getter;
-import lombok.Setter;
+import com.boundless.mechanics.AbilityManager;
+import com.boundless.mechanics.CursedEnergyManager;
+import com.boundless.registry.StatusEffectRegistry;
+import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 
-import java.util.function.Consumer;
-import java.util.function.Predicate;
+public abstract class Ability {
+    public abstract void activate(LivingEntity user);
+    public abstract Identifier getId();
+    public Text getDisplayText(LivingEntity user) { return null; }
+    public int cost = 0;
 
-@Builder @Getter @Setter
-public class Ability {
-    private final Consumer<PlayerEntity> abilityLogic;
-    private final Predicate<PlayerEntity> abilityConditional;
-    private final int cooldown;
-    @Builder.Default
-    private final int iconHeight = 22;
-    @Builder.Default
-    private final int iconWidth = 22;
-    private final Identifier abilityIcon;
-    private final Identifier abilityID;
-    @Builder.Default
-    private final String displayString;
-    private final boolean hide;
+    public final void use(LivingEntity user) {
+        if (!canActivate(user)) return;
+        activate(user);
+
+        boolean isCreative = user instanceof PlayerEntity player && player.isCreative();
+
+        if (this.getCost(user) > 0 && !isCreative) CursedEnergyManager.addCursedEnergy(user, -this.getCost(user));
+        AbilityManager.setAbilityCooldownIfHigher(user, this.getId(), this.getCooldown(user));
+    }
+
+    public boolean canActivate(LivingEntity user) {
+        boolean isCreative = user instanceof PlayerEntity player && player.isCreative();
+
+        return !AbilityManager.isOnCooldown(user, this.getId())
+                && (this.getCost(user) == 0 || isCreative || CursedEnergyManager.getCursedEnergy(user) >= this.getCost(user))
+                && !user.hasStatusEffect(StatusEffectRegistry.STUN);
+    }
+
+    public long getCooldown(LivingEntity user) {
+        return 0;
+    }
+
+    public int getCost(LivingEntity user) {
+        return 0;
+    }
 }

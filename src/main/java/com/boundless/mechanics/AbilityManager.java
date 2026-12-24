@@ -1,54 +1,48 @@
 package com.boundless.mechanics;
 
 import com.boundless.ability.Ability;
-import com.boundless.ability.TechniqueAbility;
-import com.boundless.registry.AbilityRegistry;
 import com.boundless.registry.DataComponentRegistry;
-import com.boundless.registry.TechniqueAbilityRegistry;
-import net.minecraft.entity.EquipmentSlot;
+import com.boundless.registry.AbilityRegistry;
+import com.boundless.util.ComponentUtils;
+import com.boundless.util.HeroUtils;
+import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.Identifier;
 
 import java.util.Map;
-import java.util.function.Consumer;
-import java.util.function.Predicate;
 
 public class AbilityManager {
-    public static Ability ability(Consumer<PlayerEntity> abilityLogic, int cooldown, Identifier abilityID, Identifier abilityIcon, String displayString) {
-        return Ability
-                .builder()
-                .abilityLogic(abilityLogic)
-                .cooldown(cooldown)
-                .abilityID(abilityID)
-                .abilityIcon(abilityIcon)
-                .displayString(displayString)
-                .build();
-    }
-
-    public static Ability ability(Consumer<PlayerEntity> abilityLogic, int cooldown, Identifier abilityID, String displayString) {
-        return ability(abilityLogic, cooldown, abilityID, null, displayString);
-    }
-
-    public static Ability ability(Consumer<PlayerEntity> abilityLogic, int cooldown, Identifier abilityID, Identifier abilityIcon) {
-        return ability(abilityLogic, cooldown, abilityID, abilityIcon, null);
-    }
-
-    public static boolean canUseAbility(PlayerEntity player, Identifier abilityID) {
-        ItemStack heroStack = player.getEquippedStack(EquipmentSlot.CHEST);
-        Map<Identifier, Long> cooldownData = heroStack.getOrDefault(DataComponentRegistry.COOLDOWN_DATA, Map.of());
-
-        boolean abilityUsable = player.getWorld().getTime() > cooldownData.getOrDefault(abilityID, 0L);
-        Predicate<PlayerEntity> abilityPredicate = AbilityRegistry.getAbilityFromID(abilityID).getAbilityConditional();
-        abilityUsable &= abilityPredicate == null || abilityPredicate.test(player);
-
-        return abilityUsable;
-    }
-
-    public static boolean checkAndUseTechniqueAbility(PlayerEntity player, Identifier id) {
-        TechniqueAbility ability = TechniqueAbilityRegistry.getAbilityFromID(id);
+    public static boolean checkAndUseAbility(PlayerEntity player, Identifier id) {
+        Ability ability = AbilityRegistry.getAbilityFromID(id);
         if (ability == null || !ability.canActivate(player)) return false;
         ability.use(player);
         return true;
+    }
+
+    public static void setAbilityCooldownIfHigher(LivingEntity user, Identifier abilityID, long cooldownTime) {
+        if (getRemainingCooldownTicks(user, abilityID) > cooldownTime) return;
+
+        ItemStack heroStack = HeroUtils.getHeroStack(user);
+        ComponentUtils.updateMap(heroStack, DataComponentRegistry.COOLDOWN_DATA, abilityID, user.getWorld().getTime() + cooldownTime);
+    }
+
+    public static void setAbilityCooldown(LivingEntity user, Identifier abilityID, long cooldownTime) {
+        ItemStack heroStack = HeroUtils.getHeroStack(user);
+        ComponentUtils.updateMap(heroStack, DataComponentRegistry.COOLDOWN_DATA, abilityID, user.getWorld().getTime() + cooldownTime);
+    }
+
+    public static long getAbilityCooldownEnd(LivingEntity user, Identifier abilityId) {
+        ItemStack heroStack = HeroUtils.getHeroStack(user);
+        Map<Identifier, Long> cooldownData = heroStack.getOrDefault(DataComponentRegistry.COOLDOWN_DATA, Map.of());
+        return cooldownData.getOrDefault(abilityId, 0L);
+    }
+
+    public static long getRemainingCooldownTicks(LivingEntity user, Identifier abilityId) {
+        return getAbilityCooldownEnd(user, abilityId) - user.getWorld().getTime();
+    }
+
+    public static boolean isOnCooldown(LivingEntity user, Identifier abilityId) {
+        return user.getWorld().getTime() < getAbilityCooldownEnd(user, abilityId);
     }
 }

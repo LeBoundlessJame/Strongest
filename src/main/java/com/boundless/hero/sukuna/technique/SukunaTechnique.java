@@ -1,17 +1,12 @@
 package com.boundless.hero.sukuna.technique;
 
-import com.boundless.ability.TechniqueAbility;
-import com.boundless.combat.CombatAbilities;
+import com.boundless.ability.Ability;
 import com.boundless.hero.sukuna.technique.abilities.*;
-import com.boundless.registry.StrongestComponents;
-import com.boundless.registry.TechniqueAbilityRegistry;
-import com.boundless.util.ComponentUtils;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.util.Identifier;
+import com.boundless.registry.AbilityRegistry;
 
 public class SukunaTechnique {
-    public static final TechniqueAbility DISMANTLE = TechniqueAbilityRegistry.register(new DismantleAbility());
-    public static final TechniqueAbility CLEAVE = TechniqueAbilityRegistry.register(new CleaveAbility());
-    public static final TechniqueAbility OPEN = TechniqueAbilityRegistry.register(new OpenAbility());
-    public static final TechniqueAbility MALEVOLENT_SHRINE = TechniqueAbilityRegistry.register(new MalevolentShrineAbility());
+    public static final Ability DISMANTLE = AbilityRegistry.register(new DismantleAbility());
+    public static final Ability CLEAVE = AbilityRegistry.register(new CleaveAbility());
+    public static final Ability OPEN = AbilityRegistry.register(new OpenAbility());
+    public static final Ability MALEVOLENT_SHRINE = AbilityRegistry.register(new MalevolentShrineAbility());
 }
