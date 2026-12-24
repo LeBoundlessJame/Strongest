@@ -42,8 +42,6 @@ public class CleaveAbility extends TechniqueAbility {
             EffekUtils.playRotatedEffect(BoundlessAPI.id("upgraded_cleave"), livingEntity, new Vec3d(livingEntity.getX() - user.getRotationVector().x, livingEntity.getBodyY(0.5), livingEntity.getZ() - user.getRotationVector().z), new Vec3d(livingEntity.getHeight() / 10, livingEntity.getHeight() / 10, livingEntity.getHeight() / 10), new Vec3d(0, 0, user.getRotationVector().z));
             EffekUtils.playEffect(BoundlessAPI.id("dismantle_impact"), livingEntity, livingEntity.getPos().add(0, livingEntity.getHeight() / 2, 0), livingEntity.getHeight() / 16);
         }
-
-        AttackUtils.startAttackTimer(user, 20);
     }
 
     // % of max health, or flat damage, depending on which is higher
@@ -74,5 +72,10 @@ public class CleaveAbility extends TechniqueAbility {
     @Override
     public Text getDisplayText(LivingEntity user) {
         return Text.of("Cleave");
+    }
+
+    @Override
+    public int getDuration(LivingEntity user) {
+        return 20;
     }
 }

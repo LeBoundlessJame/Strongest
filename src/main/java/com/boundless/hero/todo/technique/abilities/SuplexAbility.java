@@ -19,13 +19,9 @@ import net.minecraft.world.WorldEvents;
 
 import java.util.List;
 
-import static com.boundless.registry.DataComponentRegistry.ATTACK_END;
-
 public class SuplexAbility extends TechniqueAbility {
     @Override
     public void activate(LivingEntity user) {
-        if (!(user.getWorld().getTime() >= HeroUtils.getHeroStack(user).getOrDefault(ATTACK_END, 0L))) return;
-
         AnimationManager.playSyncedAnimation(user, BoundlessAPI.id("suplex"), 1.0f, false, true, 3000);
 
         List<LivingEntity> targets = new MeleeHitbox(5.0, 180.0).getTargetsInArc(user);
@@ -34,8 +30,6 @@ public class SuplexAbility extends TechniqueAbility {
             TickScheduler.schedule(user.getWorld(), 3, () -> this.startSuplex(user, targets.getFirst()));
             TickScheduler.schedule(user.getWorld(), 6, () -> this.endSuplex(user));
         }
-
-        AttackUtils.startAttackTimer(user, 20);
     }
 
     public void endSuplex(LivingEntity user) {
@@ -80,5 +74,10 @@ public class SuplexAbility extends TechniqueAbility {
 
     public float getDamage(LivingEntity user) {
         return ComponentUtils.getOr(user, StrongestComponents.MELEE_STRENGTH, 0f) * 4.5f;
+    }
+
+    @Override
+    public int getDuration(LivingEntity user) {
+        return 20;
     }
 }

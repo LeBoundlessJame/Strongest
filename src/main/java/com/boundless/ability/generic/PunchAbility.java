@@ -13,7 +13,6 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Accessors;
 import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.LivingEntity;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.Vec3d;
@@ -22,8 +21,6 @@ import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import java.util.function.Function;
-
-import static com.boundless.registry.DataComponentRegistry.ATTACK_END;
 
 @Getter @Setter @Accessors(chain = true)
 public class PunchAbility extends TechniqueAbility {
@@ -57,14 +54,11 @@ public class PunchAbility extends TechniqueAbility {
 
     @Override
     public void activate(LivingEntity user) {
-        if (!(user.getWorld().getTime() >= HeroUtils.getHeroStack(user).getOrDefault(ATTACK_END, 0L))) return;
-
         preAttackEvent.accept(user);
         AnimationManager.playSyncedAnimation(user, this.animation, this.animationSpeed, mirrorAnimationProvider.apply(user), true, 3000);
         SoundUtils.playSound(user, this.whiffSound);
 
         TickScheduler.schedule(user.getWorld(), this.impactTick, () -> this.impact(user));
-        AttackUtils.startAttackTimer(user, this.attackDuration);
     }
 
     private void impact(LivingEntity user) {
@@ -78,6 +72,11 @@ public class PunchAbility extends TechniqueAbility {
         CombatUtils.applyHits(user, targets, this.getDamage(user), knockback, onHitEvent, impactEffects);
 
         postAttackEvent.accept(user);
+    }
+
+    @Override
+    public int getDuration(LivingEntity user) {
+        return this.attackDuration;
     }
 
     @Override
