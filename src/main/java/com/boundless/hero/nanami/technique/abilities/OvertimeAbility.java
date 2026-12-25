@@ -4,7 +4,6 @@ import com.boundless.BoundlessAPI;
 import com.boundless.ability.TechniqueAbility;
 import com.boundless.hero.nanami.technique.RatioComponents;
 import com.boundless.util.AnimationManager;
-import com.boundless.util.AttackUtils;
 import com.boundless.util.HeroUtils;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.text.Text;
@@ -14,7 +13,6 @@ import net.minecraft.util.Identifier;
 public class OvertimeAbility extends TechniqueAbility {
     @Override
     public void activate(LivingEntity user) {
-        AttackUtils.startAttackTimer(user, 77);
         HeroUtils.getHeroStack(user).set(RatioComponents.OVERTIME_ELAPSED, 1);
         AnimationManager.playSyncedAnimation(user, BoundlessAPI.id("overtime"));
     }
@@ -39,5 +37,10 @@ public class OvertimeAbility extends TechniqueAbility {
         long time = user.getWorld().getTimeOfDay() % 24000;
         boolean isWorkingHours = time >= 3000 && time <= 11000;
         return super.canActivate(user) && !isWorkingHours;
+    }
+
+    @Override
+    public int getDuration(LivingEntity user) {
+        return 77;
     }
 }
