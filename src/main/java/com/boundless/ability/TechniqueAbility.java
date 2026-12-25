@@ -29,7 +29,7 @@ public abstract class TechniqueAbility {
         boolean isCreative = user instanceof PlayerEntity player && player.isCreative();
 
         return !CooldownManager.isOnCooldown(user, this.getId())
-                && (canUseAtTheSameTimeAsOtherAbilities() && !CooldownManager.isBusy(user))
+                && (canUseAtTheSameTimeAsOtherAbilities() || !CooldownManager.isBusy(user))
                 && (this.getCost(user) == 0 || isCreative || CursedEnergyManager.getCursedEnergy(user) >= this.getCost(user))
                 && !user.hasStatusEffect(StatusEffectRegistry.STUN);
     }
