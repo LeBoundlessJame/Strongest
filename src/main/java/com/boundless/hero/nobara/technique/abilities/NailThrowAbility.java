@@ -2,9 +2,9 @@ package com.boundless.hero.nobara.technique.abilities;
 
 import com.boundless.BoundlessAPI;
 import com.boundless.ability.Ability;
-import com.boundless.entity.nail.NailEntity;
+import com.boundless.entity.ability.NailEntity;
 import com.boundless.registry.DataComponentRegistry;
-import com.boundless.tick.TickScheduler;
+import com.boundless.util.TickScheduler;
 import com.boundless.util.AnimationPacketUtils;
 import com.boundless.util.ComponentUtils;
 import com.boundless.util.EffekUtils;

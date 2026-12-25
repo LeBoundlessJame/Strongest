@@ -1,7 +1,7 @@
 package com.boundless.mechanics;
 
 import com.boundless.util.RaycastUtils;
-import com.boundless.util.Shikigami;
+import com.boundless.interfaces.Shikigami;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.passive.TameableEntity;

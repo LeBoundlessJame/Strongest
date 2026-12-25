@@ -1,0 +1,24 @@
+package com.boundless.mixin.client;
+
+import com.boundless.interfaces.ShaderAccessor;
+import net.minecraft.client.render.GameRenderer;
+import net.minecraft.util.Identifier;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+
+@Mixin(GameRenderer.class)
+public abstract class ShaderLoaderMixin implements ShaderAccessor {
+    @Shadow
+    public abstract void disablePostProcessor();
+
+    @Shadow
+    protected abstract void loadPostProcessor(Identifier id);
+
+    public void boundless$disablePostProcessor() {
+        this.disablePostProcessor();
+    }
+
+    public void boundless$loadShader(Identifier identifier) {
+        this.loadPostProcessor(identifier);
+    }
+}

@@ -1,16 +1,11 @@
 package com.boundless.entity.divine_dogs.goals;
 
-import com.boundless.entity.divine_dogs.kuro.DivineDogKuroEntity;
 import com.boundless.entity.finger_bearer.FingerBearerEntity;
-import com.boundless.registry.StatusEffectRegistry;
-import com.boundless.tick.TickScheduler;
+import com.boundless.util.TickScheduler;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.ai.goal.MeleeAttackGoal;
-import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.mob.PathAwareEntity;
-import net.minecraft.entity.passive.WolfEntity;
 import net.minecraft.util.Hand;
-import net.minecraft.util.math.MathHelper;
 
 public class SorcererMeleeGoal <T extends PathAwareEntity> extends MeleeAttackGoal {
     public SorcererMeleeGoal(T entity, double speed, boolean pauseWhenMobIdle) {

@@ -3,29 +3,29 @@
   "package": "com.boundless.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "AttackMixin",
-    "CombatModeMixin",
-    "GrabMixin",
-    "HandSwingMixin",
-    "HungerPreventionMixin",
-    "InvulnerabilityMixin",
-    "KeybindAccessor",
-    "LeapingMixin",
-    "LivingEntityMixin",
-    "ReviveMixin",
-    "SpeedMixin",
-    "StunVfxRemovalMixin"
+    "common.AttackMixin",
+    "common.GrabMixin",
+    "common.HandSwingMixin",
+    "common.HungerPreventionMixin",
+    "common.InvulnerabilityMixin",
+    "common.LeapingMixin",
+    "common.LivingEntityMixin",
+    "common.ReviveMixin",
+    "common.SpeedMixin",
+    "common.StunVfxRemovalMixin",
+    "accessor.KeybindAccessor"
+  ],
+  "client": [
+    "client.AAADebugPreventionMixin",
+    "client.CombatModeMixin",
+    "client.ArmorInvisibilityMixin",
+    "client.CameraMixin",
+    "client.CameraVisibilityMixin",
+    "client.ShaderLoaderMixin",
+    "client.SkinLayerMixin",
+    "client.StatOverlayMixin"
   ],
   "injectors": {
     "defaultRequire": 1
-  },
-  "client": [
-    "AAADebugPreventionMixin",
-    "ArmorInvisibilityMixin",
-    "CameraMixin",
-    "CameraVisibilityMixin",
-    "ShaderLoaderMixin",
-    "SkinLayerMixin",
-    "StatOverlayMixin"
-  ]
+  }
 }

@@ -2,8 +2,8 @@ package com.boundless.hero.api;
 
 import com.boundless.BoundlessAPI;
 import com.boundless.combat.AttackModifier;
-import com.boundless.entity.hero_action.HeroActionEntity;
-import com.boundless.hero.armor.HeroArmorRenderer;
+import com.boundless.entity.ability.HeroActionEntity;
+import com.boundless.client.geo.renderer.armor.HeroArmorRenderer;
 import com.boundless.loadouts.AbilityLoadout;
 import lombok.Builder;
 import lombok.Getter;

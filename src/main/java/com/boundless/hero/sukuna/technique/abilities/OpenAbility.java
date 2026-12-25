@@ -2,8 +2,8 @@ package com.boundless.hero.sukuna.technique.abilities;
 
 import com.boundless.BoundlessAPI;
 import com.boundless.ability.Ability;
-import com.boundless.entity.open.OpenEntity;
-import com.boundless.tick.TickScheduler;
+import com.boundless.entity.ability.OpenEntity;
+import com.boundless.util.TickScheduler;
 import com.boundless.util.AnimationPacketUtils;
 import com.boundless.util.EffekUtils;
 import com.boundless.util.SoundUtils;

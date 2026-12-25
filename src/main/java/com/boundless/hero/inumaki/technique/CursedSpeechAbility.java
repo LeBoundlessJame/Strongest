@@ -6,7 +6,7 @@ import com.boundless.combat.MeleeHitbox;
 import com.boundless.mechanics.CursedEnergyManager;
 import com.boundless.registry.DamageTypeRegistry;
 import com.boundless.registry.StatusEffectRegistry;
-import com.boundless.tick.TickScheduler;
+import com.boundless.util.TickScheduler;
 import com.boundless.util.EffekUtils;
 import com.boundless.util.SoundUtils;
 import net.minecraft.entity.LivingEntity;
