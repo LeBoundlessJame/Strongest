@@ -6,15 +6,12 @@ import com.boundless.combat.attack_modifiers.BlackFlashModifier;
 import com.boundless.hero.api.Hero;
 import com.boundless.hero.api.HeroData;
 import com.boundless.hero.inumaki.technique.CursedSpeechTechnique;
-import com.boundless.hero.inumaki.technique.DontMoveAbility;
-import com.boundless.hero.sukuna.technique.SukunaTechnique;
-import com.boundless.hero.sukuna.technique.components.SukunaComponents;
 import com.boundless.loadouts.AbilityKey;
-import com.boundless.loadouts.TechniqueLoadout;
+import com.boundless.loadouts.AbilityLoadout;
 
 public class Inumaki extends Hero {
     public Inumaki() {
-        TechniqueLoadout loadout = TechniqueLoadout.builder()
+        AbilityLoadout loadout = AbilityLoadout.builder()
                 .ability(AbilityKey.ABILITY_ONE, CursedSpeechTechnique.DONT_MOVE)
                 .ability(AbilityKey.ABILITY_TWO, CursedSpeechTechnique.BLAST_AWAY)
                 .ability(AbilityKey.ABILITY_THREE, CursedSpeechTechnique.EXPLODE)
@@ -24,7 +21,7 @@ public class Inumaki extends Hero {
 
         this.heroData = HeroData.builder()
                 .name("inumaki")
-                .defaultTechniqueLoadout(loadout)
+                .defaultAbilityLoadout(loadout)
                 .tickHandler(Hero::heroSprintHandler)
                 .modelIdentifier(BoundlessAPI.modelID("inumaki"))
                 .textureIdentifier(BoundlessAPI.textureID("inumaki"))

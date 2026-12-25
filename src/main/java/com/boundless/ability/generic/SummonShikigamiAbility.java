@@ -1,7 +1,7 @@
 package com.boundless.ability.generic;
 
 import com.boundless.BoundlessAPI;
-import com.boundless.ability.TechniqueAbility;
+import com.boundless.ability.Ability;
 import com.boundless.mechanics.ShikigamiManager;
 import com.boundless.util.Shikigami;
 import net.minecraft.entity.EntityType;
@@ -10,7 +10,7 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 
-public class SummonShikigamiAbility<T extends TameableEntity & Shikigami> extends TechniqueAbility {
+public class SummonShikigamiAbility<T extends TameableEntity & Shikigami> extends Ability {
     private EntityType<T> shikigamiType;
     private int cooldown;
 

@@ -1,7 +1,7 @@
 package com.boundless.hero.todo.technique.abilities;
 
 import com.boundless.BoundlessAPI;
-import com.boundless.ability.TechniqueAbility;
+import com.boundless.ability.Ability;
 import com.boundless.registry.SoundRegistry;
 import com.boundless.util.AnimationPacketUtils;
 import com.boundless.util.EffekUtils;
@@ -15,7 +15,7 @@ import net.minecraft.util.Identifier;
 import net.minecraft.util.hit.EntityHitResult;
 import net.minecraft.util.math.Vec3d;
 
-public class BoogieWoogieAbility extends TechniqueAbility {
+public class BoogieWoogieAbility extends Ability {
     @Override
     public void activate(LivingEntity user) {
         EntityHitResult result = RaycastUtils.raycast(user, 64);

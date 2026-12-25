@@ -1,19 +1,18 @@
 package com.boundless.loadouts;
 
 import com.boundless.ability.AbilityEntry;
-import com.boundless.ability.TechniqueAbility;
-import com.boundless.registry.TechniqueAbilityRegistry;
+import com.boundless.ability.Ability;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.Identifier;
 
 import java.util.*;
 import java.util.function.Function;
 
-public class TechniqueLoadout {
+public class AbilityLoadout {
     private final List<AbilityEntry> abilities;
     private final Map<AbilityKey, AbilityEntry> keybindAbilities;
 
-    private TechniqueLoadout(List<AbilityEntry> abilities) {
+    private AbilityLoadout(List<AbilityEntry> abilities) {
         this.abilities = List.copyOf(abilities);
 
         Map<AbilityKey, AbilityEntry> keybindAbilities = new HashMap<>();
@@ -49,7 +48,7 @@ public class TechniqueLoadout {
     public static class Builder {
         private final List<AbilityEntry> abilities = new ArrayList<>();
 
-        public Builder ability(AbilityKey key, TechniqueAbility ability) {
+        public Builder ability(AbilityKey key, Ability ability) {
             return ability(key, playerEntity -> ability.getId(), ability.getId());
         }
 
@@ -58,7 +57,7 @@ public class TechniqueLoadout {
             return this;
         }
 
-        public Builder ability(TechniqueAbility ability) {
+        public Builder ability(Ability ability) {
             return ability(null, playerEntity -> ability.getId(), ability.getId());
         }
 
@@ -66,16 +65,16 @@ public class TechniqueLoadout {
             return ability(null, resolver, possibleAbilities);
         }
 
-        public TechniqueLoadout build() {
-            return new TechniqueLoadout(abilities);
+        public AbilityLoadout build() {
+            return new AbilityLoadout(abilities);
         }
     }
 
-    public TechniqueLoadoutComponent asComponent() {
+    public AbilityLoadoutComponent asComponent() {
         Set<Identifier> allAbilities = new HashSet<>();
         for (AbilityEntry entry: abilities) {
             allAbilities.addAll(entry.possibleAbilities());
         }
-        return new TechniqueLoadoutComponent(Set.copyOf(allAbilities));
+        return new AbilityLoadoutComponent(Set.copyOf(allAbilities));
     }
 }

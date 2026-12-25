@@ -1,14 +1,14 @@
 package com.boundless.ability.generic;
 
 import com.boundless.BoundlessAPI;
-import com.boundless.ability.TechniqueAbility;
+import com.boundless.ability.Ability;
 import com.boundless.registry.StrongestComponents;
 import com.boundless.util.ComponentUtils;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 
-public class MenuToggleAbility extends TechniqueAbility {
+public class MenuToggleAbility extends Ability {
     @Override
     public void activate(LivingEntity user) {
         if (user.getWorld().isClient) return;

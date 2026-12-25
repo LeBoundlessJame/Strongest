@@ -1,7 +1,7 @@
 package com.boundless.hero.megumi.technique.abilities;
 
 import com.boundless.BoundlessAPI;
-import com.boundless.ability.TechniqueAbility;
+import com.boundless.ability.Ability;
 import com.boundless.entity.gama.GamaEntity;
 import com.boundless.hero.megumi.technique.TenShadowsComponents;
 import com.boundless.mechanics.ComboManager;
@@ -16,7 +16,7 @@ import net.minecraft.util.Identifier;
 import net.minecraft.util.hit.EntityHitResult;
 import net.minecraft.util.math.Vec3d;
 
-public class GamaPullAbility extends TechniqueAbility {
+public class GamaPullAbility extends Ability {
     @Override
     public void activate(LivingEntity user) {
         EntityHitResult result = RaycastUtils.raycast(user, 32);

@@ -1,13 +1,10 @@
 package com.boundless.hero.nanami.technique;
 
-import com.boundless.BoundlessAPI;
-import com.boundless.ability.TechniqueAbility;
-import com.boundless.ability.generic.PunchAbility;
+import com.boundless.ability.Ability;
 import com.boundless.hero.nanami.technique.abilities.CollapseAbility;
 import com.boundless.hero.nanami.technique.abilities.OvertimeAbility;
 import com.boundless.hero.nanami.technique.abilities.RatioAbility;
-import com.boundless.registry.SoundRegistry;
-import com.boundless.registry.TechniqueAbilityRegistry;
+import com.boundless.registry.AbilityRegistry;
 import com.boundless.util.HeroUtils;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
@@ -16,9 +13,9 @@ import net.minecraft.util.math.Vec3d;
 public class RatioTechnique {
     public static final int MAX_OVERTIME_DURATION = 6000;
 
-    public static final TechniqueAbility RATIO = TechniqueAbilityRegistry.register(new RatioAbility());
-    public static final TechniqueAbility COLLAPSE = TechniqueAbilityRegistry.register(new CollapseAbility().setDamage(30).setImpactTick(5).setRadius(new Vec3d(6, 5, 6)));
-    public static final TechniqueAbility OVERTIME = TechniqueAbilityRegistry.register(new OvertimeAbility());
+    public static final Ability RATIO = AbilityRegistry.register(new RatioAbility());
+    public static final Ability COLLAPSE = AbilityRegistry.register(new CollapseAbility().setDamage(30).setImpactTick(5).setRadius(new Vec3d(6, 5, 6)));
+    public static final Ability OVERTIME = AbilityRegistry.register(new OvertimeAbility());
 
     public static void ratioTick(PlayerEntity player) {
         if (player.getWorld().isClient) return;

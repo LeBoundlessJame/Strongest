@@ -1,7 +1,7 @@
 package com.boundless.hero.nobara.technique.abilities;
 
 import com.boundless.BoundlessAPI;
-import com.boundless.ability.TechniqueAbility;
+import com.boundless.ability.Ability;
 import com.boundless.entity.nail.NailEntity;
 import com.boundless.registry.DataComponentRegistry;
 import com.boundless.tick.TickScheduler;
@@ -14,7 +14,7 @@ import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.Vec3d;
 
-public class NailThrowAbility extends TechniqueAbility {
+public class NailThrowAbility extends Ability {
     @Override
     public void activate(LivingEntity user) {
         ComponentUtils.incrementInt(DataComponentRegistry.ATTACK_COUNT, user, 1);

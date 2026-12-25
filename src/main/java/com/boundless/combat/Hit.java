@@ -1,10 +1,8 @@
 package com.boundless.combat;
 
-import com.boundless.ability.TechniqueAbility;
-import com.boundless.entity.hero_action.HeroActionEntity;
+import com.boundless.ability.Ability;
 import lombok.Getter;
 import lombok.Setter;
-import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.util.math.Vec3d;
 
@@ -27,7 +25,7 @@ public class Hit {
         this.hitEffects = hitEffects;
     }
 
-    public Hit(LivingEntity attacker, LivingEntity target, TechniqueAbility ability, float damage, Vec3d knockback) {
+    public Hit(LivingEntity attacker, LivingEntity target, Ability ability, float damage, Vec3d knockback) {
         this(attacker, target, damage, knockback, new HitEffects());
     }
 

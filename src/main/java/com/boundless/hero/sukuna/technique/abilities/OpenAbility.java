@@ -1,7 +1,7 @@
 package com.boundless.hero.sukuna.technique.abilities;
 
 import com.boundless.BoundlessAPI;
-import com.boundless.ability.TechniqueAbility;
+import com.boundless.ability.Ability;
 import com.boundless.entity.open.OpenEntity;
 import com.boundless.tick.TickScheduler;
 import com.boundless.util.AnimationPacketUtils;
@@ -16,7 +16,7 @@ import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.Vec3d;
 
-public class OpenAbility extends TechniqueAbility {
+public class OpenAbility extends Ability {
 
     // Todo: should probably let enemies know if fuga is about to happen
     @Override

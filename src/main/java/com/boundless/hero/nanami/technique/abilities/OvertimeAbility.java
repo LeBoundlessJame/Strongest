@@ -1,7 +1,7 @@
 package com.boundless.hero.nanami.technique.abilities;
 
 import com.boundless.BoundlessAPI;
-import com.boundless.ability.TechniqueAbility;
+import com.boundless.ability.Ability;
 import com.boundless.hero.nanami.technique.RatioComponents;
 import com.boundless.util.AnimationPacketUtils;
 import com.boundless.util.AttackUtils;
@@ -11,7 +11,7 @@ import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
 import net.minecraft.util.Identifier;
 
-public class OvertimeAbility extends TechniqueAbility {
+public class OvertimeAbility extends Ability {
     @Override
     public void activate(LivingEntity user) {
         AttackUtils.startAttackTimer(user, 77);

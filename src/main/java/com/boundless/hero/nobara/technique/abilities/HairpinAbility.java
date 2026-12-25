@@ -2,7 +2,7 @@ package com.boundless.hero.nobara.technique.abilities;
 
 
 import com.boundless.BoundlessAPI;
-import com.boundless.ability.TechniqueAbility;
+import com.boundless.ability.Ability;
 import com.boundless.entity.nail.NailEntity;
 import com.boundless.hero.nobara.technique.components.CursedNailData;
 import com.boundless.hero.nobara.technique.components.StrawdollComponents;
@@ -18,7 +18,7 @@ import net.minecraft.util.math.Vec3d;
 
 import java.util.*;
 
-public class HairpinAbility extends TechniqueAbility {
+public class HairpinAbility extends Ability {
     @Override
     public void activate(LivingEntity user) {
         ComponentUtils.incrementInt(DataComponentRegistry.ATTACK_COUNT, user, 1);

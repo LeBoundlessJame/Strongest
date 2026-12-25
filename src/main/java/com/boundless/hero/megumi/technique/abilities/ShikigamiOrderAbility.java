@@ -1,16 +1,15 @@
 package com.boundless.hero.megumi.technique.abilities;
 
 import com.boundless.BoundlessAPI;
-import com.boundless.ability.TechniqueAbility;
+import com.boundless.ability.Ability;
 import com.boundless.hero.megumi.technique.TenShadowsComponents;
 import com.boundless.hero.megumi.technique.TenShadowsTechnique;
 import com.boundless.mechanics.ComboManager;
 import com.boundless.util.HeroUtils;
 import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.Identifier;
 
-public class ShikigamiOrderAbility extends TechniqueAbility {
+public class ShikigamiOrderAbility extends Ability {
     private static String GAMA = "LRR";
     private String sequenceCharacter;
 

@@ -1,18 +1,12 @@
 package com.boundless.hero.todo.technique.abilities;
 
 import com.boundless.BoundlessAPI;
-import com.boundless.ability.TechniqueAbility;
 import com.boundless.hero.todo.technique.components.BoogieWoogieComponents;
-import com.boundless.registry.SoundRegistry;
 import com.boundless.util.*;
-import net.minecraft.command.argument.EntityAnchorArgumentType;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
-import net.minecraft.util.hit.EntityHitResult;
-import net.minecraft.util.math.Vec3d;
 
 public class SwapTwoAbility extends BoogieWoogieAbility {
     @Override

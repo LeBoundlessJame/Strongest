@@ -2,7 +2,6 @@ package com.boundless.hero.megumi.technique;
 
 import com.boundless.combat.CombatAbilities;
 import com.boundless.entity.gama.GamaEntity;
-import com.boundless.registry.TechniqueAbilityRegistry;
 import com.boundless.util.HeroUtils;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.Identifier;

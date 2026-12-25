@@ -8,13 +8,13 @@ import com.boundless.hero.api.HeroData;
 import com.boundless.hero.sukuna.technique.SukunaTechnique;
 import com.boundless.hero.sukuna.technique.components.SukunaComponents;
 import com.boundless.loadouts.AbilityKey;
-import com.boundless.loadouts.TechniqueLoadout;
+import com.boundless.loadouts.AbilityLoadout;
 
 public class Sukuna extends Hero {
     public Sukuna() {
         SukunaComponents.initialize();
 
-        TechniqueLoadout loadout = TechniqueLoadout.builder()
+        AbilityLoadout loadout = AbilityLoadout.builder()
                 .ability(AbilityKey.ABILITY_ONE, SukunaTechnique.DISMANTLE)
                 .ability(AbilityKey.ABILITY_TWO, SukunaTechnique.CLEAVE)
                 .ability(AbilityKey.ABILITY_THREE, SukunaTechnique.OPEN)
@@ -25,7 +25,7 @@ public class Sukuna extends Hero {
 
         this.heroData = HeroData.builder()
                 .name("sukuna")
-                .defaultTechniqueLoadout(loadout)
+                .defaultAbilityLoadout(loadout)
                 .tickHandler(Hero::heroSprintHandler)
                 .modelIdentifier(BoundlessAPI.modelID("yuji"))
                 .textureIdentifier(BoundlessAPI.textureID("sukuna"))

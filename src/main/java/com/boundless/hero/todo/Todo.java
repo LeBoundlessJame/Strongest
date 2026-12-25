@@ -7,15 +7,14 @@ import com.boundless.hero.api.Hero;
 import com.boundless.hero.api.HeroData;
 import com.boundless.hero.todo.technique.TodoTechnique;
 import com.boundless.hero.todo.technique.components.BoogieWoogieComponents;
-import com.boundless.hero.yuji.technique.YujiComponents;
 import com.boundless.loadouts.AbilityKey;
-import com.boundless.loadouts.TechniqueLoadout;
+import com.boundless.loadouts.AbilityLoadout;
 
 public class Todo extends Hero {
     public Todo() {
         BoogieWoogieComponents.initialize();
 
-        TechniqueLoadout loadout = TechniqueLoadout.builder()
+        AbilityLoadout loadout = AbilityLoadout.builder()
                 .ability(AbilityKey.ABILITY_ONE, TodoTechnique.BOOGIE_WOOGIE)
                 .ability(AbilityKey.ABILITY_THREE, TodoTechnique::getSwapEnabled)
                 .ability(AbilityKey.ABILITY_TWO, CombatAbilities.DROPKICK)
@@ -26,7 +25,7 @@ public class Todo extends Hero {
 
         this.heroData = HeroData.builder()
                 .name("todo")
-                .defaultTechniqueLoadout(loadout)
+                .defaultAbilityLoadout(loadout)
                 .tickHandler(Hero::heroSprintHandler)
                 .modelIdentifier(BoundlessAPI.modelID("todo"))
                 .textureIdentifier(BoundlessAPI.textureID("todo"))

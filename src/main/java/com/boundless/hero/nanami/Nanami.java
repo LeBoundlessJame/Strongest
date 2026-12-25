@@ -10,24 +10,24 @@ import com.boundless.hero.nanami.client.NanamiRenderer;
 import com.boundless.hero.nanami.technique.RatioAttributes;
 import com.boundless.hero.nanami.technique.RatioComponents;
 import com.boundless.hero.nanami.technique.RatioTechnique;
-import com.boundless.hero.nanami.technique.RatioTechniqueAbilityResolver;
+import com.boundless.hero.nanami.technique.RatioTechniqueResolver;
 import com.boundless.loadouts.AbilityKey;
-import com.boundless.loadouts.TechniqueLoadout;
+import com.boundless.loadouts.AbilityLoadout;
 
 public class Nanami extends Hero {
     public Nanami() {
         RatioComponents.initialize();
 
-        TechniqueLoadout loadout = TechniqueLoadout.builder()
+        AbilityLoadout loadout = AbilityLoadout.builder()
                 .ability(AbilityKey.ATTACK, CombatAbilities.PUNCH)
                 .ability(AbilityKey.ABILITY_ONE, RatioTechnique.RATIO)
                 .ability(AbilityKey.ABILITY_TWO, RatioTechnique.COLLAPSE)
-                .ability(AbilityKey.ABILITY_THREE, RatioTechniqueAbilityResolver::getOvertimeAbility)
+                .ability(AbilityKey.ABILITY_THREE, RatioTechniqueResolver::getOvertimeAbility)
                 .ability(AbilityKey.USE, CombatAbilities.ROUNDHOUSE_KICK).build();
 
         this.heroData = HeroData.builder()
                 .name("nanami")
-                .defaultTechniqueLoadout(loadout)
+                .defaultAbilityLoadout(loadout)
                 .attributes(RatioAttributes.ATTRIBUTES)
                 .armorRenderer(NanamiRenderer::new)
                 .tickHandler(Hero::heroSprintHandler)

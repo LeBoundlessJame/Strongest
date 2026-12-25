@@ -1,7 +1,7 @@
 package com.boundless.hero.todo.technique.abilities;
 
 import com.boundless.BoundlessAPI;
-import com.boundless.ability.TechniqueAbility;
+import com.boundless.ability.Ability;
 import com.boundless.hero.todo.technique.components.BoogieWoogieComponents;
 import com.boundless.util.ComponentUtils;
 import com.boundless.util.RaycastUtils;
@@ -12,7 +12,7 @@ import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.hit.EntityHitResult;
 
-public class SelectTargetAbility extends TechniqueAbility {
+public class SelectTargetAbility extends Ability {
     public Target target;
 
     public SelectTargetAbility(Target target) {

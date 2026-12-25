@@ -1,8 +1,7 @@
 package com.boundless.hero.api;
 
 import com.boundless.BoundlessAPI;
-import com.boundless.ability.Ability;
-import com.boundless.loadouts.TechniqueLoadout;
+import com.boundless.loadouts.AbilityLoadout;
 import com.boundless.registry.AttributeRegistry;
 import com.boundless.registry.DataComponentRegistry;
 import com.boundless.registry.StrongestComponents;
@@ -21,14 +20,10 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.tooltip.TooltipType;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.text.Text;
-import net.minecraft.util.Identifier;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.function.Consumer;
 
 public class HeroArmor extends ArmorItem {
@@ -39,23 +34,10 @@ public class HeroArmor extends ArmorItem {
     public static Settings getSettings(HeroData heroData) {
         Settings settings = new Settings().maxCount(1);
 
-        // Todo: cleanup some of this method soon, I probably don't need ability loadout anymore
+        AbilityLoadout abilityLoadout = heroData.getDefaultAbilityLoadout();
 
-        if (heroData.getDefaultAbilityLoadout() != null) {
-            HashMap<String, Identifier> loadout = new HashMap<>();
-
-            Map<String, Ability> abilities = heroData.getDefaultAbilityLoadout().getAbilities();
-            for (Map.Entry<String, Ability> abilityEntry : new ArrayList<>(abilities.entrySet())) {
-                loadout.put(abilityEntry.getKey(), abilityEntry.getValue().getAbilityID());
-            }
-
-            settings.component(DataComponentRegistry.ABILITY_LOADOUT, loadout);
-        }
-
-        TechniqueLoadout techniqueLoadout = heroData.getDefaultTechniqueLoadout();
-
-        if (techniqueLoadout != null) {
-            settings.component(DataComponentRegistry.TECHNIQUE_LOADOUT, techniqueLoadout.asComponent());
+        if (abilityLoadout != null) {
+            settings.component(DataComponentRegistry.ABILITY_LOADOUT, abilityLoadout.asComponent());
         }
 
         settings.component(DataComponentRegistry.CURSED_ENERGY_MAX, heroData.getMaxCursedEnergy());
