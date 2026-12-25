@@ -1,14 +1,13 @@
 package com.boundless.registry;
 
 import com.boundless.BoundlessAPI;
-import com.boundless.entity.divine_dogs.DivineDogEntityRenderer;
-import com.boundless.entity.finger_bearer.FingerBearerEntity;
-import com.boundless.entity.finger_bearer.FingerBearerEntityRenderer;
-import com.boundless.entity.gama.GamaEntityRenderer;
-import com.boundless.entity.grapple.GrappleEntityRenderer;
-import com.boundless.entity.hero_action.HeroActionRenderer;
-import com.boundless.entity.nail.NailEntityRenderer;
-import com.boundless.entity.open.OpenEntityRenderer;
+import com.boundless.client.geo.renderer.ability.DivineDogEntityRenderer;
+import com.boundless.client.geo.renderer.entity.FingerBearerEntityRenderer;
+import com.boundless.client.geo.renderer.entity.GamaEntityRenderer;
+import com.boundless.client.geo.renderer.ability.GrappleEntityRenderer;
+import com.boundless.client.geo.renderer.ability.HeroActionRenderer;
+import com.boundless.client.geo.renderer.ability.NailEntityRenderer;
+import com.boundless.client.geo.renderer.ability.OpenEntityRenderer;
 import net.fabricmc.fabric.api.client.rendereregistry.v1.EntityRendererRegistry;
 import com.boundless.entity.malevolent_shrine.MalevolentShrineEntityRenderer;
 

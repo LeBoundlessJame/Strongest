@@ -3,9 +3,9 @@ package com.boundless.hero.todo.technique.abilities;
 import com.boundless.BoundlessAPI;
 import com.boundless.ability.Ability;
 import com.boundless.combat.MeleeHitbox;
+import com.boundless.registry.DataComponentRegistry;
 import com.boundless.registry.SoundRegistry;
-import com.boundless.registry.StrongestComponents;
-import com.boundless.tick.TickScheduler;
+import com.boundless.util.TickScheduler;
 import com.boundless.util.*;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
@@ -77,6 +77,6 @@ public class SuplexAbility extends Ability {
     }
 
     public float getDamage(LivingEntity user) {
-        return ComponentUtils.getOr(user, StrongestComponents.MELEE_STRENGTH, 0f) * 4.5f;
+        return ComponentUtils.getOr(user, DataComponentRegistry.MELEE_STRENGTH, 0f) * 4.5f;
     }
 }

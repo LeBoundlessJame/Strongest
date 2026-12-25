@@ -1,6 +1,6 @@
 package com.boundless.action;
 
-import com.boundless.entity.hero_action.HeroActionEntity;
+import com.boundless.entity.ability.HeroActionEntity;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;

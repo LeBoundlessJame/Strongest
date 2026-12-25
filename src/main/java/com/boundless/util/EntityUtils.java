@@ -1,6 +1,5 @@
 package com.boundless.util;
 
-import com.boundless.entity.nail.NailEntity;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
 

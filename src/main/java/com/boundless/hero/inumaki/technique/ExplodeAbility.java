@@ -1,7 +1,7 @@
 package com.boundless.hero.inumaki.technique;
 
 import com.boundless.BoundlessAPI;
-import com.boundless.tick.TickScheduler;
+import com.boundless.util.TickScheduler;
 import com.boundless.util.EffekUtils;
 import com.boundless.util.SoundUtils;
 import net.minecraft.entity.LivingEntity;

@@ -3,7 +3,7 @@ package com.boundless.hero.nobara.technique.abilities;
 
 import com.boundless.BoundlessAPI;
 import com.boundless.ability.Ability;
-import com.boundless.entity.nail.NailEntity;
+import com.boundless.entity.ability.NailEntity;
 import com.boundless.hero.nobara.technique.components.CursedNailData;
 import com.boundless.hero.nobara.technique.components.StrawdollComponents;
 import com.boundless.registry.DataComponentRegistry;

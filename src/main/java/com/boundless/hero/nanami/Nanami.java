@@ -6,7 +6,7 @@ import com.boundless.combat.attack_modifiers.BlackFlashModifier;
 import com.boundless.combat.attack_modifiers.RatioModifier;
 import com.boundless.hero.api.Hero;
 import com.boundless.hero.api.HeroData;
-import com.boundless.hero.nanami.client.NanamiRenderer;
+import com.boundless.client.geo.renderer.hero.NanamiRenderer;
 import com.boundless.hero.nanami.technique.RatioAttributes;
 import com.boundless.hero.nanami.technique.RatioComponents;
 import com.boundless.hero.nanami.technique.RatioTechnique;

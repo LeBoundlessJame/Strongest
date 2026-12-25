@@ -2,7 +2,7 @@ package com.boundless.mechanics;
 
 import com.boundless.hero.megumi.technique.TenShadowsComponents;
 import com.boundless.util.HeroUtils;
-import com.boundless.util.Shikigami;
+import com.boundless.interfaces.Shikigami;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.passive.TameableEntity;
 import net.minecraft.entity.LivingEntity;

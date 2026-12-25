@@ -6,8 +6,7 @@ import com.boundless.combat.HitEffects;
 import com.boundless.combat.MeleeHitbox;
 import com.boundless.registry.DataComponentRegistry;
 import com.boundless.registry.SoundRegistry;
-import com.boundless.registry.StrongestComponents;
-import com.boundless.tick.TickScheduler;
+import com.boundless.util.TickScheduler;
 import com.boundless.util.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -85,6 +84,6 @@ public class PunchAbility extends Ability {
     }
 
     public float getDamage(LivingEntity user) {
-        return ComponentUtils.getOr(user, StrongestComponents.MELEE_STRENGTH, 0f);
+        return ComponentUtils.getOr(user, DataComponentRegistry.MELEE_STRENGTH, 0f);
     }
 }

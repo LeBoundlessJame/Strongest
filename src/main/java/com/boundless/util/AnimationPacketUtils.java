@@ -1,6 +1,6 @@
 package com.boundless.util;
 
-import com.boundless.networking.payloads.AnimationPlayPayload;
+import com.boundless.networking.payloads.s2c.AnimationPlayPayloadS2C;
 import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.entity.LivingEntity;
@@ -19,7 +19,7 @@ public class AnimationPacketUtils {
 
         if (user instanceof PlayerEntity player) {
             for (ServerPlayerEntity target : PlayerLookup.tracking((ServerWorld) user.getWorld(), new ChunkPos((int) user.getPos().x / 16, (int) user.getPos().z / 16))) {
-                ServerPlayNetworking.send(target, new AnimationPlayPayload(user.getUuid(), animation, speed, mirror, repeatIfPlaying, firstPersonFollowCamera));
+                ServerPlayNetworking.send(target, new AnimationPlayPayloadS2C(user.getUuid(), animation, speed, mirror, repeatIfPlaying, firstPersonFollowCamera));
             }
         } else {
             System.out.println("Support for non-player entity animation not yet complete; WIP");

@@ -1,9 +1,10 @@
 package com.boundless.networking;
 
 import com.boundless.BoundlessAPI;
-import com.boundless.networking.payloads.*;
-import com.boundless.networking.payloads.evasion.EvasionClientPayload;
-import com.boundless.networking.payloads.evasion.EvasionServerPayload;
+import com.boundless.networking.payloads.c2s.AbilityUsePayloadC2S;
+import com.boundless.networking.payloads.c2s.UpdateHoldStatePayloadC2S;
+import com.boundless.networking.payloads.s2c.*;
+import com.boundless.networking.payloads.c2s.EvasionPayloadC2S;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -21,28 +22,28 @@ public class PayloadRegistry {
     public static final Identifier UPDATE_DRAG = BoundlessAPI.id("update_drag");
 
     public static void registerPayloads() {
-        PayloadTypeRegistry.playC2S().register(AbilityUsePayload.ID, AbilityUsePayload.CODEC);
-        PayloadTypeRegistry.playC2S().register(EvasionServerPayload.ID, EvasionServerPayload.CODEC);
-        PayloadTypeRegistry.playC2S().register(UpdateHoldStatePayload.ID, UpdateHoldStatePayload.CODEC);
+        PayloadTypeRegistry.playC2S().register(AbilityUsePayloadC2S.ID, AbilityUsePayloadC2S.CODEC);
+        PayloadTypeRegistry.playC2S().register(EvasionPayloadC2S.ID, EvasionPayloadC2S.CODEC);
+        PayloadTypeRegistry.playC2S().register(UpdateHoldStatePayloadC2S.ID, UpdateHoldStatePayloadC2S.CODEC);
 
-        PayloadTypeRegistry.playS2C().register(CameraShakePayload.ID, PacketCodec.unit(new CameraShakePayload()));
-        PayloadTypeRegistry.playS2C().register(AnimationPlayPayload.ID, AnimationPlayPayload.CODEC);
-        PayloadTypeRegistry.playS2C().register(AnimationStopPayload.ID, AnimationStopPayload.CODEC);
-        PayloadTypeRegistry.playS2C().register(EvasionClientPayload.ID, EvasionClientPayload.CODEC);
-        PayloadTypeRegistry.playS2C().register(UpdateDragPayload.ID, UpdateDragPayload.CODEC);
+        PayloadTypeRegistry.playS2C().register(CameraShakePayloadS2C.ID, PacketCodec.unit(new CameraShakePayloadS2C()));
+        PayloadTypeRegistry.playS2C().register(AnimationPlayPayloadS2C.ID, AnimationPlayPayloadS2C.CODEC);
+        PayloadTypeRegistry.playS2C().register(AnimationStopPayloadS2C.ID, AnimationStopPayloadS2C.CODEC);
+        PayloadTypeRegistry.playS2C().register(EvasionPayloadS2C.ID, EvasionPayloadS2C.CODEC);
+        PayloadTypeRegistry.playS2C().register(UpdateDragPayloadS2C.ID, UpdateDragPayloadS2C.CODEC);
     }
 
     public static void registerC2SPackets() {
-        ServerPlayNetworking.registerGlobalReceiver(AbilityUsePayload.ID, AbilityUsePayload::receive);
-        ServerPlayNetworking.registerGlobalReceiver(EvasionServerPayload.ID, EvasionServerPayload::receive);
-        ServerPlayNetworking.registerGlobalReceiver(UpdateHoldStatePayload.ID, UpdateHoldStatePayload::receive);
+        ServerPlayNetworking.registerGlobalReceiver(AbilityUsePayloadC2S.ID, AbilityUsePayloadC2S::receive);
+        ServerPlayNetworking.registerGlobalReceiver(EvasionPayloadC2S.ID, EvasionPayloadC2S::receive);
+        ServerPlayNetworking.registerGlobalReceiver(UpdateHoldStatePayloadC2S.ID, UpdateHoldStatePayloadC2S::receive);
     }
 
     public static void registerS2CPackets() {
-        ClientPlayNetworking.registerGlobalReceiver(CameraShakePayload.ID, CameraShakePayload::receive);
-        ClientPlayNetworking.registerGlobalReceiver(AnimationPlayPayload.ID, AnimationPlayPayload::receive);
-        ClientPlayNetworking.registerGlobalReceiver(AnimationStopPayload.ID, AnimationStopPayload::receive);
-        ClientPlayNetworking.registerGlobalReceiver(EvasionClientPayload.ID, EvasionClientPayload::receive);
-        ClientPlayNetworking.registerGlobalReceiver(UpdateDragPayload.ID, UpdateDragPayload::receive);
+        ClientPlayNetworking.registerGlobalReceiver(CameraShakePayloadS2C.ID, CameraShakePayloadS2C::receive);
+        ClientPlayNetworking.registerGlobalReceiver(AnimationPlayPayloadS2C.ID, AnimationPlayPayloadS2C::receive);
+        ClientPlayNetworking.registerGlobalReceiver(AnimationStopPayloadS2C.ID, AnimationStopPayloadS2C::receive);
+        ClientPlayNetworking.registerGlobalReceiver(EvasionPayloadS2C.ID, EvasionPayloadS2C::receive);
+        ClientPlayNetworking.registerGlobalReceiver(UpdateDragPayloadS2C.ID, UpdateDragPayloadS2C::receive);
     }
 }
