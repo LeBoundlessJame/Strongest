@@ -2,7 +2,7 @@ package com.boundless.client.hud;
 
 import com.boundless.BoundlessAPI;
 import com.boundless.mechanics.CursedEnergyManager;
-import com.boundless.util.GUIUtils;
+import com.boundless.client.util.GUIUtils;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.entity.player.PlayerEntity;

@@ -4,7 +4,6 @@ import com.boundless.BoundlessAPI;
 import com.boundless.loadouts.AbilityLoadout;
 import com.boundless.registry.AttributeRegistry;
 import com.boundless.registry.DataComponentRegistry;
-import com.boundless.registry.StrongestComponents;
 import lombok.Getter;
 import net.minecraft.component.type.AttributeModifierSlot;
 import net.minecraft.component.type.AttributeModifiersComponent;
@@ -43,11 +42,11 @@ public class HeroArmor extends ArmorItem {
         settings.component(DataComponentRegistry.CURSED_ENERGY_MAX, heroData.getMaxCursedEnergy());
         settings.component(DataComponentRegistry.CURSED_ENERGY, heroData.getMaxCursedEnergy());
 
-        settings.component(StrongestComponents.BLACK_FLASH_CHANCE, heroData.getBlackFlashChance());
-        settings.component(StrongestComponents.BLACK_FLASH_DAMAGE_MULTIPLIER, heroData.getBlackFlashDamageMultiplier());
+        settings.component(DataComponentRegistry.BLACK_FLASH_CHANCE, heroData.getBlackFlashChance());
+        settings.component(DataComponentRegistry.BLACK_FLASH_DAMAGE_MULTIPLIER, heroData.getBlackFlashDamageMultiplier());
 
         // Todo: I gotta clean all this up, and pass components through the hero creator
-        settings.component(StrongestComponents.MELEE_STRENGTH, heroData.getMeleeStrength());
+        settings.component(DataComponentRegistry.MELEE_STRENGTH, heroData.getMeleeStrength());
         return settings;
     }
 

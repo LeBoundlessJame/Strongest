@@ -2,9 +2,8 @@ package com.boundless.hero.nanami.technique.abilities;
 
 import com.boundless.BoundlessAPI;
 import com.boundless.ability.generic.AOEAbility;
-import com.boundless.util.AOE;
+import com.boundless.util.AnimationPacketUtils;
 import com.boundless.util.EffekUtils;
-import com.boundless.util.AnimationManager;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Accessors;
@@ -15,7 +14,7 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.WorldEvents;
 
 @Getter @Setter @Accessors(chain = true)
-public class CollapseAbility extends AOEAbility implements AOE {
+public class CollapseAbility extends AOEAbility {
     @Override
     public Identifier getId() {
         return BoundlessAPI.id("collapse");
@@ -26,7 +25,7 @@ public class CollapseAbility extends AOEAbility implements AOE {
     @Override
     public void activate(LivingEntity user) {
         super.activate(user);
-        AnimationManager.playSyncedAnimation(user, BoundlessAPI.id("collapse"));
+        AnimationPacketUtils.playSyncedAnimation(user, BoundlessAPI.id("collapse"));
     }
 
     public void activateAOE(LivingEntity user) {

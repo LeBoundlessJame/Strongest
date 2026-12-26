@@ -1,7 +1,7 @@
 package com.boundless.util;
 
 import com.boundless.action.Action;
-import com.boundless.entity.hero_action.HeroActionEntity;
+import com.boundless.entity.ability.HeroActionEntity;
 import net.minecraft.entity.player.PlayerEntity;
 
 import java.util.ArrayList;

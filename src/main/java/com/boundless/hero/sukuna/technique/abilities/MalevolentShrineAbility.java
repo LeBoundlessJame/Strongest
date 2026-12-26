@@ -5,7 +5,7 @@ import com.boundless.ability.Ability;
 import com.boundless.entity.malevolent_shrine.MalevolentShrineEntity;
 import com.boundless.registry.SoundRegistry;
 import com.boundless.registry.StatusEffectRegistry;
-import com.boundless.util.AnimationManager;
+import com.boundless.util.AnimationPacketUtils;
 import com.boundless.util.SoundUtils;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
@@ -21,7 +21,7 @@ public class MalevolentShrineAbility extends Ability {
         if (user.getWorld().isClient) return;
 
         user.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 20, 2, false, false, false));
-        AnimationManager.playSyncedAnimation(user, BoundlessAPI.id("domain_expansion_shrine"), 1.0f, true, false, 4000);
+        AnimationPacketUtils.playSyncedAnimation(user, BoundlessAPI.id("domain_expansion_shrine"), 1.0f, true, false, true);
         SoundUtils.playSound(user, SoundEvents.BLOCK_AMETHYST_BLOCK_BREAK);
 
         MalevolentShrineEntity shrine = new MalevolentShrineEntity(user, user.getWorld());

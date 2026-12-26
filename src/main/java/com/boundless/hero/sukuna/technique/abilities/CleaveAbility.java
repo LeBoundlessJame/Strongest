@@ -20,7 +20,7 @@ import java.util.List;
 public class CleaveAbility extends Ability {
     @Override
     public void activate(LivingEntity user) {
-        AnimationManager.playSyncedAnimation(user, BoundlessAPI.id("cleave"));
+        AnimationPacketUtils.playSyncedAnimation(user, BoundlessAPI.id("cleave"));
         List<LivingEntity> targets = new MeleeHitbox(5.0, 180.0).getTargetsInArc(user);
 
         for (LivingEntity target: targets) {

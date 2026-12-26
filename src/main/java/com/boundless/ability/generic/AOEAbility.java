@@ -4,8 +4,8 @@ import com.boundless.BoundlessAPI;
 import com.boundless.ability.Ability;
 import com.boundless.combat.HitEffects;
 import com.boundless.registry.SoundRegistry;
-import com.boundless.tick.TickScheduler;
-import com.boundless.util.AOE;
+import com.boundless.util.TickScheduler;
+import com.boundless.util.AOEUtils;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Accessors;
@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.function.BiConsumer;
 
 @Getter @Setter @Accessors(chain = true)
-public class AOEAbility extends Ability implements AOE {
+public class AOEAbility extends Ability {
     private Identifier animation;
     private float damage;
     private int impactTick = 10;
@@ -31,7 +31,11 @@ public class AOEAbility extends Ability implements AOE {
     public void activate(LivingEntity user) {
         if (user.getWorld().isClient) return;
 
-        TickScheduler.schedule(user.getWorld(), this.impactTick, () -> this.activateAOE(user));
+        TickScheduler.schedule(user.getWorld(), this.impactTick, () -> activateAOE(user));
+    }
+
+    public void activateAOE(LivingEntity user) {
+        AOEUtils.doAOEAttack(user, radius, damage, knockback, onHit, hitEffects);
     }
 
     @Override

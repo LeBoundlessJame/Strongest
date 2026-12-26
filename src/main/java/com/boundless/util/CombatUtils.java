@@ -4,19 +4,16 @@ import com.boundless.combat.AttackContext;
 import com.boundless.combat.AttackResolver;
 import com.boundless.combat.Hit;
 import com.boundless.combat.HitEffects;
-import com.boundless.entity.hero_action.HeroActionEntity;
 import com.boundless.registry.DataComponentRegistry;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.passive.TameableEntity;
-import net.minecraft.entity.LivingEntity;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.Vec3d;
 
 import java.util.List;
 import java.util.function.BiConsumer;
-import java.util.function.Predicate;
 
 public class CombatUtils {
     public static void hitInRadius(LivingEntity user, Vec3d center, Vec3d radius, float baseDamage, Vec3d knockback, BiConsumer<LivingEntity, LivingEntity> onHit, HitEffects hitEffects) {

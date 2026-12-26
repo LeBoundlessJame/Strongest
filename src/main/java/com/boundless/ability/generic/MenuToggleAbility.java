@@ -2,7 +2,7 @@ package com.boundless.ability.generic;
 
 import com.boundless.BoundlessAPI;
 import com.boundless.ability.Ability;
-import com.boundless.registry.StrongestComponents;
+import com.boundless.registry.DataComponentRegistry;
 import com.boundless.util.ComponentUtils;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.text.Text;
@@ -12,7 +12,7 @@ public class MenuToggleAbility extends Ability {
     @Override
     public void activate(LivingEntity user) {
         if (user.getWorld().isClient) return;
-        ComponentUtils.toggleBoolean(user, StrongestComponents.MENU_TOGGLE,false);
+        ComponentUtils.toggleBoolean(user, DataComponentRegistry.MENU_TOGGLE,false);
     }
 
     @Override
@@ -21,7 +21,7 @@ public class MenuToggleAbility extends Ability {
     }
 
     public Text getDisplayText(LivingEntity user) {
-        return ComponentUtils.getOr(user, StrongestComponents.MENU_TOGGLE,false) ? Text.of("Open menu") : Text.of("Close menu");
+        return ComponentUtils.getOr(user, DataComponentRegistry.MENU_TOGGLE,false) ? Text.of("Open menu") : Text.of("Close menu");
     }
 
     @Override

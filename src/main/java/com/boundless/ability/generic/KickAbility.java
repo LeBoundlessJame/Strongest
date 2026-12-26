@@ -1,8 +1,6 @@
 package com.boundless.ability.generic;
 
 import com.boundless.BoundlessAPI;
-import com.boundless.registry.StrongestComponents;
-import com.boundless.util.ComponentUtils;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.Vec3d;

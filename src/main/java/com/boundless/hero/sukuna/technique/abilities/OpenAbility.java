@@ -2,10 +2,10 @@ package com.boundless.hero.sukuna.technique.abilities;
 
 import com.boundless.BoundlessAPI;
 import com.boundless.ability.Ability;
-import com.boundless.entity.open.OpenEntity;
-import com.boundless.tick.TickScheduler;
+import com.boundless.entity.ability.OpenEntity;
+import com.boundless.util.TickScheduler;
+import com.boundless.util.AnimationPacketUtils;
 import com.boundless.util.EffekUtils;
-import com.boundless.util.AnimationManager;
 import com.boundless.util.SoundUtils;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
@@ -26,7 +26,7 @@ public class OpenAbility extends Ability {
 
         user.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 120, 3, true, false, false));
         SoundUtils.playSound(user, SoundEvents.BLOCK_FIRE_AMBIENT);
-        AnimationManager.playSyncedAnimation(user, BoundlessAPI.id("open"), true, 5000);
+        AnimationPacketUtils.playSyncedAnimation(user, BoundlessAPI.id("open"), true);
 
         for (int i = 0; i < 20; i++) {
             user.getWorld().addImportantParticle(ParticleTypes.LAVA, user.getX() + Math.cos(i), user.getY(), user.getZ() + Math.sin(i), 0, 0, 0);
