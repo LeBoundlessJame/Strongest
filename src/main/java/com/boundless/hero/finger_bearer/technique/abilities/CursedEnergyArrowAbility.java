@@ -25,7 +25,7 @@ public class CursedEnergyArrowAbility extends Ability {
             arrow.setNoGravity(true);
             arrow.setPitch(user.getPitch());
             arrow.setYaw(user.getYaw());
-            EffekUtils.playBoundRotatedEffect(BoundlessAPI.id("yellow_curse_fire"), arrow, new Vec3d(0.5, 0.5, 0.5), new Vec3d(user.getPitch(), user.getYaw() * -1, 0));
+            EffekUtils.playBoundRotatedEffect(BoundlessAPI.id("cursed_energy_arrow"), arrow, new Vec3d(0.5, 0.5, 0.5), new Vec3d(user.getPitch(), user.getYaw() * -1, 0));
             user.getWorld().spawnEntity(arrow);
         });
     }
