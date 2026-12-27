@@ -1,15 +1,12 @@
 package com.boundless.registry;
 
 import com.boundless.BoundlessAPI;
+import com.boundless.entity.ability.*;
 import com.boundless.entity.divine_dogs.kuro.DivineDogKuroEntity;
 import com.boundless.entity.divine_dogs.DivineDogShiroEntity;
 import com.boundless.entity.finger_bearer.FingerBearerEntity;
 import com.boundless.entity.gama.GamaEntity;
-import com.boundless.entity.ability.GrappleEntity;
-import com.boundless.entity.ability.HeroActionEntity;
 import com.boundless.entity.malevolent_shrine.MalevolentShrineEntity;
-import com.boundless.entity.ability.NailEntity;
-import com.boundless.entity.ability.OpenEntity;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
@@ -26,6 +23,8 @@ public class EntityRegistry {
     public static final EntityType<OpenEntity> OPEN = registerEntityType("open", OpenEntity::new, 1, 1);
     public static final EntityType<MalevolentShrineEntity> MALEVOLENT_SHRINE = registerEntityType("malevolent_shrine", MalevolentShrineEntity::new, 8, 8);
     public static final EntityType<NailEntity> NAIL = registerEntityType("nail", NailEntity::new, 1, 1);
+    public static final EntityType<CursedEnergyArrowEntity> CURSED_ENERGY_ARROW = registerEntityType("cursed_energy_arrow", CursedEnergyArrowEntity::new, 1, 1);
+
     public static final EntityType<FingerBearerEntity> FINGER_BEARER = registerEntityType("finger_bearer", FingerBearerEntity::new, 0.6F, 1.8F, 1.62F);
 
     public static <T extends Entity> EntityType<T> registerEntityType(String name, EntityType.EntityFactory<T> factory, float width, float height) {

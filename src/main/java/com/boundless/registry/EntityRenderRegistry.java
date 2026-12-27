@@ -8,6 +8,7 @@ import com.boundless.client.geo.renderer.ability.GrappleEntityRenderer;
 import com.boundless.client.geo.renderer.ability.HeroActionRenderer;
 import com.boundless.client.geo.renderer.ability.NailEntityRenderer;
 import com.boundless.client.geo.renderer.ability.OpenEntityRenderer;
+import com.boundless.entity.ability.NailEntity;
 import net.fabricmc.fabric.api.client.rendereregistry.v1.EntityRendererRegistry;
 import com.boundless.entity.malevolent_shrine.MalevolentShrineEntityRenderer;
 
@@ -22,5 +23,6 @@ public class EntityRenderRegistry {
         EntityRendererRegistry.INSTANCE.register(EntityRegistry.MALEVOLENT_SHRINE, MalevolentShrineEntityRenderer::new);
         EntityRendererRegistry.INSTANCE.register(EntityRegistry.NAIL, NailEntityRenderer::new);
         EntityRendererRegistry.INSTANCE.register(EntityRegistry.FINGER_BEARER, FingerBearerEntityRenderer::new);
+        EntityRendererRegistry.INSTANCE.register(EntityRegistry.CURSED_ENERGY_ARROW, NailEntityRenderer::new);
     }
 }
