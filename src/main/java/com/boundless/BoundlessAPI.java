@@ -3,7 +3,7 @@ package com.boundless;
 import com.boundless.ability.Grab;
 import com.boundless.networking.PayloadRegistry;
 import com.boundless.registry.*;
-import com.boundless.tick.TickScheduler;
+import com.boundless.util.TickScheduler;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.util.Identifier;
@@ -17,7 +17,6 @@ public class BoundlessAPI implements ModInitializer {
 	@Override
 	public void onInitialize() {
         ItemRegistry.initialize();
-		CodecRegistry.initialize();
 		RenderLogicRegistry.initialize();
 		ConfigRegistry.initialize();
 		DataComponentRegistry.initialize();
@@ -33,7 +32,6 @@ public class BoundlessAPI implements ModInitializer {
 		AttributeRegistry.initialize();
 		AbilityRegistry.initialize();
         DamageTypeRegistry.initialize();
-        StrongestComponents.initialize();
         GameRulesRegistry.initialize();
 		ServerTickEvents.END_SERVER_TICK.register(TickScheduler::tick);
 		LOGGER.info("Boundless API Initialized");

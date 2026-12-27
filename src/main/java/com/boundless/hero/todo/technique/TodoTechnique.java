@@ -3,7 +3,7 @@ package com.boundless.hero.todo.technique;
 import com.boundless.ability.Ability;
 import com.boundless.combat.CombatAbilities;
 import com.boundless.hero.todo.technique.abilities.*;
-import com.boundless.registry.StrongestComponents;
+import com.boundless.registry.DataComponentRegistry;
 import com.boundless.registry.AbilityRegistry;
 import com.boundless.util.ComponentUtils;
 import net.minecraft.entity.player.PlayerEntity;
@@ -33,6 +33,6 @@ public class TodoTechnique {
     }
 
     private static boolean menuOpen(PlayerEntity player) {
-        return ComponentUtils.getOr(player, StrongestComponents.MENU_TOGGLE, false);
+        return ComponentUtils.getOr(player, DataComponentRegistry.MENU_TOGGLE, false);
     }
 }

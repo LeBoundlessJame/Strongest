@@ -2,7 +2,7 @@ package com.boundless.entity.divine_dogs.kuro;
 
 import com.boundless.entity.divine_dogs.goals.DivineDogMeleeGoal;
 import com.boundless.registry.EntityRegistry;
-import com.boundless.util.TenShadowsShikigami;
+import com.boundless.interfaces.TenShadowsShikigami;
 import mod.azure.azurelib.common.util.MoveAnalysis;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;

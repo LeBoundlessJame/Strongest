@@ -1,11 +1,10 @@
 package com.boundless.mechanics;
 
+import com.boundless.registry.DataComponentRegistry;
 import com.boundless.registry.StatusEffectRegistry;
-import com.boundless.registry.StrongestComponents;
 import com.boundless.util.HeroUtils;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.effect.StatusEffectInstance;
-import net.minecraft.entity.LivingEntity;
 
 public class BlackFlashManager {
 
@@ -14,11 +13,11 @@ public class BlackFlashManager {
     }
 
     public static float getBlackFlashChance(LivingEntity user) {
-        return HeroUtils.getHeroStack(user).getOrDefault(StrongestComponents.BLACK_FLASH_CHANCE, 0.0f);
+        return HeroUtils.getHeroStack(user).getOrDefault(DataComponentRegistry.BLACK_FLASH_CHANCE, 0.0f);
     }
 
     public static float getBlackFlashMultiplier(LivingEntity user) {
-        return HeroUtils.getHeroStack(user).getOrDefault(StrongestComponents.BLACK_FLASH_DAMAGE_MULTIPLIER, 2.5f);
+        return HeroUtils.getHeroStack(user).getOrDefault(DataComponentRegistry.BLACK_FLASH_DAMAGE_MULTIPLIER, 2.5f);
     }
 
     public static void playBlackFlashVisuals(LivingEntity entity, int duration) {

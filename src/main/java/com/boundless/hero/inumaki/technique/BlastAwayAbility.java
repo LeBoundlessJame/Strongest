@@ -2,7 +2,7 @@ package com.boundless.hero.inumaki.technique;
 
 import com.boundless.BoundlessAPI;
 import com.boundless.registry.StatusEffectRegistry;
-import com.boundless.tick.TickScheduler;
+import com.boundless.util.TickScheduler;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.text.Text;

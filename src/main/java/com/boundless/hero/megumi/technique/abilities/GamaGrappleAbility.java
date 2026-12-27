@@ -3,7 +3,7 @@ package com.boundless.hero.megumi.technique.abilities;
 import com.boundless.BoundlessAPI;
 import com.boundless.ability.Ability;
 import com.boundless.entity.gama.GamaEntity;
-import com.boundless.entity.grapple.GrappleEntity;
+import com.boundless.entity.ability.GrappleEntity;
 import com.boundless.util.RaycastUtils;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.text.Text;

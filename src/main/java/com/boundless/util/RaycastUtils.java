@@ -1,8 +1,7 @@
 package com.boundless.util;
 
-import com.boundless.entity.hero_action.HeroActionEntity;
+import com.boundless.entity.ability.HeroActionEntity;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.projectile.ProjectileUtil;
 import net.minecraft.util.hit.BlockHitResult;
