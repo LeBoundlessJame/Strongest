@@ -4,7 +4,7 @@ import com.boundless.BoundlessAPI;
 import com.boundless.ability.Ability;
 import com.boundless.mechanics.ComboManager;
 import com.boundless.registry.DataComponentRegistry;
-import com.boundless.util.AnimationPacketUtils;
+import com.boundless.util.ServerAnimationUtils;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
@@ -14,7 +14,7 @@ public class BarrageComboAbility extends Ability {
 
     @Override
     public void activate(LivingEntity user) {
-        AnimationPacketUtils.playSyncedAnimation(user, BoundlessAPI.id("barrage_combo"));
+        ServerAnimationUtils.playSyncedAnimation(user, BoundlessAPI.id("barrage_combo"));
         ComboManager.resetProgress(user, DataComponentRegistry.MELEE_COMBO);
     }
 

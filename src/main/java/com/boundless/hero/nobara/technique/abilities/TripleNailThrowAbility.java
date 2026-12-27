@@ -5,7 +5,7 @@ import com.boundless.ability.Ability;
 import com.boundless.entity.ability.NailEntity;
 import com.boundless.registry.DataComponentRegistry;
 import com.boundless.util.TickScheduler;
-import com.boundless.util.AnimationPacketUtils;
+import com.boundless.util.ServerAnimationUtils;
 import com.boundless.util.ComponentUtils;
 import com.boundless.util.EffekUtils;
 import com.boundless.util.HeroUtils;
@@ -21,7 +21,7 @@ public class TripleNailThrowAbility extends Ability {
     public void activate(LivingEntity user) {
         ComponentUtils.incrementInt(DataComponentRegistry.ATTACK_COUNT, user, 1);
         int attackCount = HeroUtils.getHeroStack(user).getOrDefault(DataComponentRegistry.ATTACK_COUNT, 0);
-        AnimationPacketUtils.playSyncedAnimation(user, BoundlessAPI.id("dismantle_1"), 1.5f, attackCount % 2 == 0, true, true);
+        ServerAnimationUtils.playSyncedAnimation(user, BoundlessAPI.id("dismantle_1"), 1.5f, attackCount % 2 == 0, true, true);
 
         List<Float> rotations = List.of(-45f, 0f, 45f);
 

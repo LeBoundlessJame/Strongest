@@ -3,7 +3,7 @@ package com.boundless.hero.todo.technique.abilities;
 import com.boundless.BoundlessAPI;
 import com.boundless.ability.Ability;
 import com.boundless.registry.SoundRegistry;
-import com.boundless.util.AnimationPacketUtils;
+import com.boundless.util.ServerAnimationUtils;
 import com.boundless.util.EffekUtils;
 import com.boundless.util.RaycastUtils;
 import com.boundless.util.SoundUtils;
@@ -45,7 +45,7 @@ public class BoogieWoogieAbility extends Ability {
 
     public void clap(LivingEntity user) {
         if (user.getWorld().isClient()) return;
-        AnimationPacketUtils.playSyncedAnimation(user, BoundlessAPI.id("clap"), 2.0f, false, true, true);
+        ServerAnimationUtils.playSyncedAnimation(user, BoundlessAPI.id("clap"), 2.0f, false, true, true);
         SoundUtils.playSound(user, SoundRegistry.CLAP_1, 8, 12);
     }
 

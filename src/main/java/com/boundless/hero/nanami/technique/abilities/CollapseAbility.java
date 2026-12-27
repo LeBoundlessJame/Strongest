@@ -2,7 +2,7 @@ package com.boundless.hero.nanami.technique.abilities;
 
 import com.boundless.BoundlessAPI;
 import com.boundless.ability.generic.AOEAbility;
-import com.boundless.util.AnimationPacketUtils;
+import com.boundless.util.ServerAnimationUtils;
 import com.boundless.util.EffekUtils;
 import lombok.Getter;
 import lombok.Setter;
@@ -25,7 +25,7 @@ public class CollapseAbility extends AOEAbility {
     @Override
     public void activate(LivingEntity user) {
         super.activate(user);
-        AnimationPacketUtils.playSyncedAnimation(user, BoundlessAPI.id("collapse"));
+        ServerAnimationUtils.playSyncedAnimation(user, BoundlessAPI.id("collapse"));
     }
 
     public void activateAOE(LivingEntity user) {

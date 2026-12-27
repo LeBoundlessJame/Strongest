@@ -10,7 +10,7 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.ChunkPos;
 
-public class AnimationPacketUtils {
+public class ServerAnimationUtils {
     /**
      * Plays an animation and sends a packet for multiplayer display
      **/
