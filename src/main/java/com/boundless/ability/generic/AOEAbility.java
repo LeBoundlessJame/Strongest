@@ -35,7 +35,7 @@ public class AOEAbility extends Ability {
     }
 
     public void activateAOE(LivingEntity user) {
-        AOEUtils.doAOEAttack(user, radius, damage, knockback, onHit, hitEffects);
+        AOEUtils.aoeAttack(user, radius, damage, knockback, onHit, hitEffects);
     }
 
     @Override

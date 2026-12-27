@@ -16,7 +16,7 @@ import java.util.function.Predicate;
 
 public class AOEUtils {
     // TODO Maybe add a way to give a single int for knockback like vanilla
-    public static void doAOEAttack(LivingEntity user, Vec3d radius, float damage, Vec3d knockback, BiConsumer<LivingEntity, LivingEntity> onHit, HitEffects hitEffects) {
+    public static void aoeAttack(LivingEntity user, Vec3d radius, float damage, Vec3d knockback, BiConsumer<LivingEntity, LivingEntity> onHit, HitEffects hitEffects) {
         List<LivingEntity> targets = AOEUtils.getTargetsInRadius(user, user.getWorld(), user.getPos(), radius, entity -> true);
         CombatUtils.applyHits(user, targets, damage, knockback, onHit, hitEffects);
     }
