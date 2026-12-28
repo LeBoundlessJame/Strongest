@@ -13,16 +13,16 @@ public class FingerBearerConfig extends ConfigSection {
     public ValidatedFloat meleeStrength = new ValidatedFloat(21, Float.MAX_VALUE, Float.MIN_VALUE, ValidatedNumber.WidgetType.TEXTBOX);
     public ValidatedFloat health = new ValidatedFloat(580, Float.MAX_VALUE, Float.MIN_VALUE, ValidatedNumber.WidgetType.TEXTBOX);
 
-    public AbilityDamageConfig abilityDamageConfig = new AbilityDamageConfig();
-    public AbilityCooldownConfig abilityCooldownConfig = new AbilityCooldownConfig();
+    public DamageConfig damageConfig = new DamageConfig();
+    public CooldownConfig cooldownConfig = new CooldownConfig();
 
-    public static class AbilityCooldownConfig extends ConfigSection {
+    public static class CooldownConfig extends ConfigSection {
         public ValidatedInt cursedEnergyArrow = new ValidatedInt(40, Integer.MAX_VALUE, Integer.MIN_VALUE, ValidatedNumber.WidgetType.TEXTBOX);
         public ValidatedInt cursedEnergyBlast = new ValidatedInt(300, Integer.MAX_VALUE, Integer.MIN_VALUE, ValidatedNumber.WidgetType.TEXTBOX);
         public ValidatedInt cursedStrike = new ValidatedInt(300, Integer.MAX_VALUE, Integer.MIN_VALUE, ValidatedNumber.WidgetType.TEXTBOX);
     }
 
-    public static class AbilityDamageConfig extends ConfigSection {
+    public static class DamageConfig extends ConfigSection {
         public ValidatedFloat cursedEnergyArrow = new ValidatedFloat(50.0f, Float.MAX_VALUE, Float.MIN_VALUE, ValidatedNumber.WidgetType.TEXTBOX);
         public ValidatedFloat cursedEnergyBlast = new ValidatedFloat(160.0f, Float.MAX_VALUE, Float.MIN_VALUE, ValidatedNumber.WidgetType.TEXTBOX);
         public ValidatedFloat cursedStrikeMultiplier = new ValidatedFloat(2.0f, Float.MAX_VALUE, Float.MIN_VALUE, ValidatedNumber.WidgetType.TEXTBOX);

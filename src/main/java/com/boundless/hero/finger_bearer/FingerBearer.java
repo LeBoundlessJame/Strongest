@@ -4,17 +4,17 @@ import com.boundless.BoundlessAPI;
 import com.boundless.combat.CombatAbilities;
 import com.boundless.combat.attack_modifiers.BlackFlashModifier;
 import com.boundless.combat.attack_modifiers.CursedStrikeModifier;
-import com.boundless.combat.attack_modifiers.ResonanceTrackingModifier;
 import com.boundless.hero.api.Hero;
 import com.boundless.hero.api.HeroData;
 import com.boundless.hero.finger_bearer.technique.FingerBearerTechnique;
 import com.boundless.hero.finger_bearer.technique.components.FingerBearerComponents;
-import com.boundless.hero.nobara.technique.StrawdollTechnique;
-import com.boundless.hero.nobara.technique.components.StrawdollComponents;
 import com.boundless.loadouts.AbilityKey;
 import com.boundless.loadouts.AbilityLoadout;
+import com.boundless.registry.ConfigRegistry;
 
 public class FingerBearer extends Hero {
+    public static FingerBearerConfig CONFIG = ConfigRegistry.HERO_CONFIG.FINGER_BEARER;
+
     public FingerBearer() {
         FingerBearerComponents.initialize();
 
@@ -35,8 +35,8 @@ public class FingerBearer extends Hero {
                 .maxCursedEnergy(10000)
                 .blackFlashChance(0.01f)
                 .blackFlashDamageMultiplier(2.0f)
-                .meleeStrength(22)
-                .bonus_health(580)
+                .meleeStrength(CONFIG.meleeStrength.get())
+                .bonus_health(CONFIG.health.get())
                 .attackModifier(new BlackFlashModifier())
                 .attackModifier(new CursedStrikeModifier())
                 .build();

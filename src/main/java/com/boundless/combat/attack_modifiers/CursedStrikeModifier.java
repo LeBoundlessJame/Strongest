@@ -2,6 +2,7 @@ package com.boundless.combat.attack_modifiers;
 
 import com.boundless.combat.AttackModifier;
 import com.boundless.combat.Hit;
+import com.boundless.hero.finger_bearer.FingerBearer;
 import com.boundless.hero.finger_bearer.technique.components.FingerBearerComponents;
 import com.boundless.registry.StatusEffectRegistry;
 import com.boundless.util.ComponentUtils;
@@ -17,7 +18,7 @@ public class CursedStrikeModifier implements AttackModifier {
 
     @Override
     public void apply(Hit hit) {
-        hit.multiplyDamage(2.0f);
+        hit.multiplyDamage(FingerBearer.CONFIG.damageConfig.cursedStrikeMultiplier.get());
         hit.getTarget().addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 40, 1, false, false, true));
         hit.getTarget().addStatusEffect(new StatusEffectInstance(StatusEffectRegistry.BLEED, 20, 2, false, false, true));
     }

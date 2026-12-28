@@ -2,6 +2,7 @@ package com.boundless.hero.finger_bearer.technique.abilities;
 
 import com.boundless.BoundlessAPI;
 import com.boundless.ability.Ability;
+import com.boundless.hero.finger_bearer.FingerBearer;
 import com.boundless.hero.finger_bearer.technique.components.FingerBearerComponents;
 import com.boundless.util.ComponentUtils;
 import net.minecraft.entity.LivingEntity;
@@ -15,7 +16,7 @@ public class CursedStrikeAbility extends Ability {
     }
 
     public long getCooldown(LivingEntity user) {
-        return 600;
+        return FingerBearer.CONFIG.cooldownConfig.cursedStrike.get();
     }
 
     public int getCost(LivingEntity user) {

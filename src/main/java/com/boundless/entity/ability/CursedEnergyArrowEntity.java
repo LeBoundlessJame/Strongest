@@ -1,8 +1,7 @@
 package com.boundless.entity.ability;
 
 import com.boundless.BoundlessAPI;
-import com.boundless.hero.nobara.technique.components.CursedNailData;
-import com.boundless.hero.nobara.technique.components.StrawdollComponents;
+import com.boundless.hero.finger_bearer.FingerBearer;
 import com.boundless.registry.EntityRegistry;
 import com.boundless.registry.SoundRegistry;
 import com.boundless.util.*;
@@ -67,7 +66,7 @@ public class CursedEnergyArrowEntity extends PersistentProjectileEntity {
 
     @Override
     public double getDamage() {
-        return 20;
+        return FingerBearer.CONFIG.damageConfig.cursedEnergyArrow.get();
     }
 
     @Override

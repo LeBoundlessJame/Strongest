@@ -3,7 +3,7 @@ package com.boundless.hero.finger_bearer.technique.abilities;
 import com.boundless.BoundlessAPI;
 import com.boundless.ability.Ability;
 import com.boundless.entity.ability.CursedEnergyArrowEntity;
-import com.boundless.entity.ability.NailEntity;
+import com.boundless.hero.finger_bearer.FingerBearer;
 import com.boundless.registry.DataComponentRegistry;
 import com.boundless.util.*;
 import net.minecraft.entity.LivingEntity;
@@ -31,7 +31,7 @@ public class CursedEnergyArrowAbility extends Ability {
     }
 
     public long getCooldown(LivingEntity user) {
-        return 20;
+        return FingerBearer.CONFIG.cooldownConfig.cursedEnergyArrow.get();
     }
 
     public int getCost(LivingEntity user) {

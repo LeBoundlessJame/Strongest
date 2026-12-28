@@ -3,6 +3,7 @@ package com.boundless.hero.finger_bearer.technique.abilities;
 import com.boundless.BoundlessAPI;
 import com.boundless.ability.generic.AOEAbility;
 import com.boundless.combat.HitEffects;
+import com.boundless.hero.finger_bearer.FingerBearer;
 import com.boundless.util.CombatUtils;
 import com.boundless.util.EffekUtils;
 import com.boundless.util.ServerAnimationUtils;
@@ -21,8 +22,8 @@ import net.minecraft.world.WorldEvents;
 public class CursedEnergyBlastAbility extends AOEAbility {
     public CursedEnergyBlastAbility() {
         this.setRadius(new Vec3d(5, 3, 5));
-        this.setDamage(160);
-        this.setImpactTick(25);
+        this.setDamage(FingerBearer.CONFIG.damageConfig.cursedEnergyBlast.get());
+        this.setImpactTick(35);
         this.setHitEffects(new HitEffects());
     }
 
@@ -49,7 +50,7 @@ public class CursedEnergyBlastAbility extends AOEAbility {
 
     @Override
     public long getCooldown(LivingEntity user) {
-        return 20;
+        return FingerBearer.CONFIG.cooldownConfig.cursedEnergyBlast.get();
     }
 
     @Override
