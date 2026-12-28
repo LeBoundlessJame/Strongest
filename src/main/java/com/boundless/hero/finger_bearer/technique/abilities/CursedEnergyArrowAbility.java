@@ -35,7 +35,7 @@ public class CursedEnergyArrowAbility extends Ability {
     }
 
     public int getCost(LivingEntity user) {
-        return 100;
+        return FingerBearer.CONFIG.costConfig.cursedEnergyArrow.get();
     }
 
     public Text getDisplayText(LivingEntity userEntity) {

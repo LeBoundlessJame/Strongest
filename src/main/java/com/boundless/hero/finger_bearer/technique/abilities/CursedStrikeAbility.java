@@ -20,7 +20,7 @@ public class CursedStrikeAbility extends Ability {
     }
 
     public int getCost(LivingEntity user) {
-        return 1000;
+        return FingerBearer.CONFIG.costConfig.cursedStrike.get();
     }
 
     public Text getDisplayText(LivingEntity userEntity) {

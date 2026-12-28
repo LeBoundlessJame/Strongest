@@ -13,6 +13,7 @@ import lombok.Setter;
 import lombok.experimental.Accessors;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.Vec3d;
@@ -48,7 +49,10 @@ public class CursedEnergyBlastAbility extends AOEAbility {
         });
     }
 
-    @Override
+    public int getCost(LivingEntity user) {
+        return FingerBearer.CONFIG.costConfig.cursedEnergyBlast.get();
+    }
+
     public long getCooldown(LivingEntity user) {
         return FingerBearer.CONFIG.cooldownConfig.cursedEnergyBlast.get();
     }

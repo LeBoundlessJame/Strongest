@@ -15,6 +15,7 @@ public class FingerBearerConfig extends ConfigSection {
 
     public DamageConfig damageConfig = new DamageConfig();
     public CooldownConfig cooldownConfig = new CooldownConfig();
+    public CostConfig costConfig = new CostConfig();
 
     public static class CooldownConfig extends ConfigSection {
         public ValidatedInt cursedEnergyArrow = new ValidatedInt(40, Integer.MAX_VALUE, Integer.MIN_VALUE, ValidatedNumber.WidgetType.TEXTBOX);
@@ -26,5 +27,11 @@ public class FingerBearerConfig extends ConfigSection {
         public ValidatedFloat cursedEnergyArrow = new ValidatedFloat(50.0f, Float.MAX_VALUE, Float.MIN_VALUE, ValidatedNumber.WidgetType.TEXTBOX);
         public ValidatedFloat cursedEnergyBlast = new ValidatedFloat(160.0f, Float.MAX_VALUE, Float.MIN_VALUE, ValidatedNumber.WidgetType.TEXTBOX);
         public ValidatedFloat cursedStrikeMultiplier = new ValidatedFloat(2.0f, Float.MAX_VALUE, Float.MIN_VALUE, ValidatedNumber.WidgetType.TEXTBOX);
+    }
+
+    public static class CostConfig extends ConfigSection {
+        public ValidatedInt cursedEnergyArrow = new ValidatedInt(400, Integer.MAX_VALUE, Integer.MIN_VALUE, ValidatedNumber.WidgetType.TEXTBOX);
+        public ValidatedInt cursedEnergyBlast = new ValidatedInt(750, Integer.MAX_VALUE, Integer.MIN_VALUE, ValidatedNumber.WidgetType.TEXTBOX);
+        public ValidatedInt cursedStrike = new ValidatedInt(150, Integer.MAX_VALUE, Integer.MIN_VALUE, ValidatedNumber.WidgetType.TEXTBOX);
     }
 }
