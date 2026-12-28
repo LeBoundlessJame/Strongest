@@ -39,7 +39,7 @@ public class CursedEnergyArrowAbility extends Ability {
     }
 
     public Text getDisplayText(LivingEntity userEntity) {
-        return Text.of("Cursed energy arrow");
+        return Text.of("Cursed Energy Arrow");
     }
 
     @Override
