@@ -9,7 +9,7 @@ public class HeroConfig extends Config {
         super(BoundlessAPI.id("hero_config"));
     }
 
-    public FingerBearerConfig FINGER_BEARER = new FingerBearerConfig();
+    public FingerBearerConfig fingerBearer = new FingerBearerConfig();
 
     @Override
     public int defaultPermLevel() {

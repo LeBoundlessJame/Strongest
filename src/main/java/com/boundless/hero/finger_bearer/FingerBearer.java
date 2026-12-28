@@ -13,7 +13,7 @@ import com.boundless.loadouts.AbilityLoadout;
 import com.boundless.registry.ConfigRegistry;
 
 public class FingerBearer extends Hero {
-    public static FingerBearerConfig CONFIG = ConfigRegistry.HERO_CONFIG.FINGER_BEARER;
+    public static FingerBearerConfig CONFIG = ConfigRegistry.HERO_CONFIG.fingerBearer;
 
     public FingerBearer() {
         FingerBearerComponents.initialize();
