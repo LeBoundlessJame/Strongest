@@ -18,7 +18,7 @@ public class FingerBearerConfig extends ConfigSection {
     public CostConfig costConfig = new CostConfig();
 
     public static class CooldownConfig extends ConfigSection {
-        public ValidatedInt cursedEnergyArrow = new ValidatedInt(40, Integer.MAX_VALUE, Integer.MIN_VALUE, ValidatedNumber.WidgetType.TEXTBOX);
+        public ValidatedInt cursedEnergyArrow = new ValidatedInt(100, Integer.MAX_VALUE, Integer.MIN_VALUE, ValidatedNumber.WidgetType.TEXTBOX);
         public ValidatedInt cursedEnergyBlast = new ValidatedInt(300, Integer.MAX_VALUE, Integer.MIN_VALUE, ValidatedNumber.WidgetType.TEXTBOX);
         public ValidatedInt cursedStrike = new ValidatedInt(300, Integer.MAX_VALUE, Integer.MIN_VALUE, ValidatedNumber.WidgetType.TEXTBOX);
     }

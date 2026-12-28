@@ -21,7 +21,7 @@ public class CursedEnergyArrowAbility extends Ability {
         TickScheduler.schedule(user.getWorld(), 1, () -> {
             CursedEnergyArrowEntity arrow = new CursedEnergyArrowEntity(user, user.getWorld());
             arrow.setVelocity(user.getRotationVector().multiply(4));
-            arrow.setPosition(user.getPos().add(user.getRotationVector().multiply(2).x, 1, user.getRotationVector().multiply(2).z));
+            arrow.setPosition(user.getPos().add(user.getRotationVector().multiply(2).x, user.getHeight() / 1.5, user.getRotationVector().multiply(2).z));
             arrow.setNoGravity(true);
             arrow.setPitch(user.getPitch());
             arrow.setYaw(user.getYaw());
