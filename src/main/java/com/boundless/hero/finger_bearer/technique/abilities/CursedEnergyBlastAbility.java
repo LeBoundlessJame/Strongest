@@ -1,0 +1,45 @@
+package com.boundless.hero.finger_bearer.technique.abilities;
+
+import com.boundless.BoundlessAPI;
+import com.boundless.ability.generic.AOEAbility;
+import com.boundless.util.EffekUtils;
+import com.boundless.util.ServerAnimationUtils;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.experimental.Accessors;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.text.Text;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.world.WorldEvents;
+
+@Getter @Setter @Accessors(chain = true)
+public class CursedEnergyBlastAbility extends AOEAbility {
+    @Override
+    public Identifier getId() {
+        return BoundlessAPI.id("cursed_energy_blast");
+    }
+
+    // Todo: I hate the unclearness of 'activate' vs 'activateAOE'. Definitely gonna clear this up soon frfr
+    @Override
+    public void activate(LivingEntity user) {
+        super.activate(user);
+        ServerAnimationUtils.playSyncedAnimation(user, BoundlessAPI.id("domain_expansion_shrine"));
+    }
+
+    public void activateAOE(LivingEntity user) {
+        super.activateAOE(user);
+        EffekUtils.playEffect(BoundlessAPI.id("cursed_energy_blast"), user, user.getPos(), new Vec3d(0.5f, 0.5f, 0.5f));
+        user.getWorld().syncWorldEvent(WorldEvents.SMASH_ATTACK, user.getSteppingPos(), 750);
+    }
+
+    @Override
+    public long getCooldown(LivingEntity user) {
+        return 20;
+    }
+
+    @Override
+    public Text getDisplayText(LivingEntity user) {
+        return Text.of("Cursed Energy Blast");
+    }
+}

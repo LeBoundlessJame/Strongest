@@ -18,6 +18,7 @@ public class FingerBearer extends Hero {
 
         AbilityLoadout loadout = AbilityLoadout.builder()
                 .ability(AbilityKey.ABILITY_ONE, FingerBearerTechnique.CURSED_ENERGY_ARROW)
+                .ability(AbilityKey.ABILITY_TWO, FingerBearerTechnique.CURSED_ENERGY_BLAST)
                 .ability(AbilityKey.ATTACK, CombatAbilities.PUNCH)
                 .ability(AbilityKey.USE, CombatAbilities.ROUNDHOUSE_KICK)
                 .build();
