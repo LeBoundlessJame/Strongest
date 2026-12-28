@@ -4,6 +4,7 @@ import com.boundless.BoundlessAPI;
 import com.boundless.ability.generic.AOEAbility;
 import com.boundless.util.EffekUtils;
 import com.boundless.util.ServerAnimationUtils;
+import com.boundless.util.TickScheduler;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Accessors;
@@ -29,8 +30,10 @@ public class CursedEnergyBlastAbility extends AOEAbility {
 
     public void activateAOE(LivingEntity user) {
         super.activateAOE(user);
-        EffekUtils.playEffect(BoundlessAPI.id("cursed_energy_blast"), user, user.getPos(), new Vec3d(0.5f, 0.5f, 0.5f));
-        user.getWorld().syncWorldEvent(WorldEvents.SMASH_ATTACK, user.getSteppingPos(), 750);
+        TickScheduler.schedule(user.getWorld(), 25, () -> {
+            EffekUtils.playEffect(BoundlessAPI.id("cursed_energy_blast"), user, user.getPos(), new Vec3d(0.5f, 0.5f, 0.5f));
+            user.getWorld().syncWorldEvent(WorldEvents.SMASH_ATTACK, user.getSteppingPos(), 750);
+        });
     }
 
     @Override

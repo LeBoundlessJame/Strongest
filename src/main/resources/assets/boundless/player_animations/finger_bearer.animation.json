@@ -5,7 +5,7 @@
 			"loop": "hold_on_last_frame",
 			"animation_length": 3.4,
 			"bones": {
-				"UpperBody": {
+				"body": {
 					"position": {
 						"0": {
 							"vector": [0, 0, 0]
@@ -77,7 +77,7 @@
 						}
 					}
 				},
-				"Head": {
+				"head": {
 					"rotation": {
 						"0": {
 							"vector": [0, 0, 0]
@@ -114,7 +114,7 @@
 						}
 					}
 				},
-				"RightArm": {
+				"right_arm": {
 					"rotation": {
 						"0": {
 							"vector": [0, 0, 6]
@@ -168,7 +168,7 @@
 						}
 					}
 				},
-				"LeftArm": {
+				"left_arm": {
 					"rotation": {
 						"0": {
 							"vector": [0, 0, -6]
@@ -222,7 +222,7 @@
 						}
 					}
 				},
-				"RightLeg": {
+				"right_leg": {
 					"rotation": {
 						"0": {
 							"vector": [0, 0, 0]
@@ -259,7 +259,7 @@
 						}
 					}
 				},
-				"LeftLeg": {
+				"left_leg": {
 					"rotation": {
 						"0": {
 							"vector": [0, 0, 0]
