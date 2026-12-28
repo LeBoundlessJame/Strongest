@@ -2,6 +2,8 @@ package com.boundless.hero.finger_bearer.technique.abilities;
 
 import com.boundless.BoundlessAPI;
 import com.boundless.ability.generic.AOEAbility;
+import com.boundless.combat.HitEffects;
+import com.boundless.util.CombatUtils;
 import com.boundless.util.EffekUtils;
 import com.boundless.util.ServerAnimationUtils;
 import com.boundless.util.TickScheduler;
@@ -9,6 +11,7 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Accessors;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.Vec3d;
@@ -16,6 +19,13 @@ import net.minecraft.world.WorldEvents;
 
 @Getter @Setter @Accessors(chain = true)
 public class CursedEnergyBlastAbility extends AOEAbility {
+    public CursedEnergyBlastAbility() {
+        this.setRadius(new Vec3d(5, 3, 5));
+        this.setDamage(160);
+        this.setImpactTick(25);
+        this.setHitEffects(new HitEffects());
+    }
+
     @Override
     public Identifier getId() {
         return BoundlessAPI.id("cursed_energy_blast");
@@ -26,6 +36,7 @@ public class CursedEnergyBlastAbility extends AOEAbility {
     public void activate(LivingEntity user) {
         super.activate(user);
         ServerAnimationUtils.playSyncedAnimation(user, BoundlessAPI.id("cursed_energy_blast"));
+        CombatUtils.slow(user, 25, 2);
     }
 
     public void activateAOE(LivingEntity user) {
