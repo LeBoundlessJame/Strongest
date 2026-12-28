@@ -24,7 +24,7 @@ public class CursedEnergyBlastAbility extends AOEAbility {
     @Override
     public void activate(LivingEntity user) {
         super.activate(user);
-        ServerAnimationUtils.playSyncedAnimation(user, BoundlessAPI.id("domain_expansion_shrine"));
+        ServerAnimationUtils.playSyncedAnimation(user, BoundlessAPI.id("cursed_energy_blast"));
     }
 
     public void activateAOE(LivingEntity user) {
