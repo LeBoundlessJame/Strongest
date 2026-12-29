@@ -28,7 +28,7 @@ public class NailThrowAbility extends Ability {
             nailEntity.setNoGravity(true);
             nailEntity.setPitch(user.getPitch());
             nailEntity.setYaw(user.getYaw());
-            EffekUtils.playBoundRotatedEffect(BoundlessAPI.id("curse_fire"), nailEntity, new Vec3d(0.5, 0.5, 0.5), new Vec3d(user.getPitch(), user.getYaw() * -1, 0));
+            EffekUtils.playBoundRotatedEffect(BoundlessAPI.id("curse_fire"), nailEntity, new Vec3d(0.25f, 0.25f, 0.25f), new Vec3d(user.getPitch(), user.getYaw() * -1, 0));
             user.getWorld().spawnEntity(nailEntity);
         });
     }

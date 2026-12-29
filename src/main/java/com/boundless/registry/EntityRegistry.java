@@ -22,7 +22,7 @@ public class EntityRegistry {
     public static final EntityType<GrappleEntity> GRAPPLE = registerEntityType("grapple", GrappleEntity::new, 0.6F, 0.85F, 0.68F);
     public static final EntityType<OpenEntity> OPEN = registerEntityType("open", OpenEntity::new, 1, 1);
     public static final EntityType<MalevolentShrineEntity> MALEVOLENT_SHRINE = registerEntityType("malevolent_shrine", MalevolentShrineEntity::new, 8, 8);
-    public static final EntityType<NailEntity> NAIL = registerEntityType("nail", NailEntity::new, 1, 1);
+    public static final EntityType<NailEntity> NAIL = registerEntityType("nail", NailEntity::new, 0.5f, 0.5f);
     public static final EntityType<CursedEnergyArrowEntity> CURSED_ENERGY_ARROW = registerEntityType("cursed_energy_arrow", CursedEnergyArrowEntity::new, 1, 1);
 
     public static final EntityType<FingerBearerEntity> FINGER_BEARER = registerEntityType("finger_bearer", FingerBearerEntity::new, 0.6F, 1.8F, 1.62F);

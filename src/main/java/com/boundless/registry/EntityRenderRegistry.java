@@ -15,7 +15,7 @@ public class EntityRenderRegistry {
         EntityRendererRegistry.INSTANCE.register(EntityRegistry.DIVINE_DOG_SHIRO, ctx -> new DivineDogEntityRenderer<>(ctx, BoundlessAPI.id("textures/entity/divine_dog_white.png")));
         EntityRendererRegistry.INSTANCE.register(EntityRegistry.GAMA, ctx -> new GamaEntityRenderer<>(ctx));
         EntityRendererRegistry.INSTANCE.register(EntityRegistry.GRAPPLE, ctx -> new GrappleEntityRenderer(ctx));
-        EntityRendererRegistry.INSTANCE.register(EntityRegistry.OPEN, ctx -> new OpenEntityRenderer(ctx));
+        EntityRendererRegistry.INSTANCE.register(EntityRegistry.OPEN, ctx -> new BlankEntityRenderer(ctx));
         EntityRendererRegistry.INSTANCE.register(EntityRegistry.MALEVOLENT_SHRINE, MalevolentShrineEntityRenderer::new);
         EntityRendererRegistry.INSTANCE.register(EntityRegistry.NAIL, NailEntityRenderer::new);
         EntityRendererRegistry.INSTANCE.register(EntityRegistry.FINGER_BEARER, FingerBearerEntityRenderer::new);
