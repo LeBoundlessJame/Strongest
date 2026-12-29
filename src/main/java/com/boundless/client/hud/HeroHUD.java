@@ -29,6 +29,7 @@ public class HeroHUD {
 
         // Todo: this should be in some sort of hud tick on ratio hero specifically, but for now this works
         RatioSkillcheckHUD.render(client, context, renderTickCounter);
+        NobaraHUD.render(client, context, renderTickCounter);
 
         // Todo: make this a mixin
         if (client.player.hasStatusEffect(StatusEffectRegistry.IMPACT_FRAME_EFFECT)) {

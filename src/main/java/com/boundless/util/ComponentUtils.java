@@ -42,4 +42,13 @@ public class ComponentUtils {
     public static <T> T getOr(LivingEntity user, ComponentType<T> component, T fallback) {
         return HeroUtils.getHeroStack(user).getOrDefault(component, fallback);
     }
+
+    public static <T> T getOrSet(LivingEntity user, ComponentType<T> component, T fallback) {
+        T result = HeroUtils.getHeroStack(user).get(component);
+        if (result == null) {
+            HeroUtils.getHeroStack(user).set(component, fallback);
+            return fallback;
+        }
+        return result;
+    }
 }
