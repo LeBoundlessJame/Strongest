@@ -30,6 +30,7 @@ public class NobaraConfig extends ConfigSection {
     public static class DamageConfig extends ConfigSection {
         public ValidatedFloat damagePerNail = ConfigUtils.floatField(7.5f);
         public ValidatedFloat nailExplosion = ConfigUtils.floatField(20);
+        public ValidatedFloat resonance = ConfigUtils.floatField(80);
         public ValidatedFloat resonanceMaxHealthPercentage = ConfigUtils.floatField(10);
     }
 
