@@ -61,6 +61,7 @@ public class HairpinAbility extends Ability {
                 Entity entity = world.getEntity(entry.getKey());
                 if (entity instanceof LivingEntity target) {
                     target.damage(target.getDamageSources().mobAttack(user), damage);
+                    SoundUtils.playSound(target, SoundRegistry.ENERGY_IMPACT_HEAVY, 10, 11);
                     EffekUtils.playRandomRotatedEffect(BoundlessAPI.id("hairpin_entity_impact"), target, target.getPos().add(0, target.getHeight() / 2, 0), new Vec3d(0.5, 0.5, 0.5));
                     EffekUtils.playRandomRotatedEffect(BoundlessAPI.id("dismantle_impact"), target, target.getPos().add(0, target.getHeight() / 2, 0), new Vec3d(0.35, 0.35, 0.35));
                 }
