@@ -15,6 +15,8 @@ import org.joml.Matrix4f;
 
 public class NobaraWorldOverlayEvent {
     public static Identifier STRAWDOLL = BoundlessAPI.hudPNG("strawdoll");
+    public static Identifier CHARGED_STRAWDOLL = BoundlessAPI.hudPNG("charged_strawdoll");
+    public static Identifier CURSED_NAIL = BoundlessAPI.hudPNG("cursed_nail");
 
     public static void register() {
         WorldRenderEvents.AFTER_ENTITIES.register(context -> {
@@ -24,19 +26,25 @@ public class NobaraWorldOverlayEvent {
 
             for (Entity entity : context.world().getEntities()) {
                 Vec3d pos = entity.getLerpedPos(tickDelta).add(0, entity.getHeight() + 0.7, 0);
-                drawBillboardSprite(matrixStack, context.consumers(), camera, STRAWDOLL, pos, 0.5f);
+
+                Vec3d nailOffset = new Vec3d(0.5, 0, 0);
+                Vec3d strawdollOffset = new Vec3d(-0.5, 0, 0);
+
+                drawBillboardSprite(matrixStack, context.consumers(), camera, CURSED_NAIL, pos, nailOffset, 0.8f);
+                drawBillboardSprite(matrixStack, context.consumers(), camera, STRAWDOLL, pos, strawdollOffset, 0.8f);
             }
         });
     }
 
     // Todo: make some sort of renderUtils and add this
-    private static void drawBillboardSprite(MatrixStack matrixStack, VertexConsumerProvider consumer, Camera camera, Identifier texture, Vec3d pos, float size) {
+    private static void drawBillboardSprite(MatrixStack matrixStack, VertexConsumerProvider consumer, Camera camera, Identifier texture, Vec3d pos, Vec3d offset, float size) {
         Vec3d renderPos = pos.subtract(camera.getPos());
         float halfSize = size / 2;
 
         matrixStack.push();
         matrixStack.translate(renderPos.x, renderPos.y, renderPos.z);
         matrixStack.multiply(camera.getRotation());
+        matrixStack.translate(offset.x, offset.y, offset.z);
         Matrix4f matrix4f = matrixStack.peek().getPositionMatrix();
         VertexConsumer vertexConsumer = consumer.getBuffer(RenderLayer.getText(texture));
 
