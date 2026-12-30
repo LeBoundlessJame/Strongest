@@ -1,5 +1,7 @@
 package com.boundless.client.util;
 
+import com.zigythebird.playeranimcore.bones.PlayerAnimBone;
+import mod.azure.azurelib.common.model.AzBone;
 import net.minecraft.client.render.RenderLayer;
 import net.minecraft.client.render.VertexConsumer;
 import net.minecraft.client.render.VertexConsumerProvider;
@@ -44,5 +46,19 @@ public class RenderUtils {
         float z = zDif * piecePosPercent;
         buffer.vertex(positionMatrix, x - xOffset, y + yOffset, z + zOffset).color(red, green, blue, 1.0F).light(packedLight);
         buffer.vertex(positionMatrix, x + xOffset, y + width - yOffset, z - zOffset).color(red, green, blue, 1.0F).light(packedLight);
+    }
+
+    public static void copyPlayerBoneOntoAzBone(AzBone azBone, PlayerAnimBone playerBone) {
+        azBone.setPosX(playerBone.getPosX());
+        azBone.setPosY(-playerBone.getPosZ());
+        azBone.setPosZ(playerBone.getPosY());
+
+        azBone.setRotX(-playerBone.getRotX());
+        azBone.setRotY(-playerBone.getRotZ());
+        azBone.setRotZ(playerBone.getRotY());
+
+        azBone.setScaleX(playerBone.getScaleX());
+        azBone.setScaleY(playerBone.getScaleY());
+        azBone.setScaleZ(playerBone.getScaleZ());
     }
 }

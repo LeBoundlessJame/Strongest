@@ -1,6 +1,7 @@
 package com.boundless.entity.divine_dogs.goals;
 
 import com.boundless.entity.finger_bearer.FingerBearerEntity;
+import com.boundless.util.ServerAnimationUtils;
 import com.boundless.util.TickScheduler;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.ai.goal.MeleeAttackGoal;
@@ -31,9 +32,7 @@ public class SorcererMeleeGoal <T extends PathAwareEntity> extends MeleeAttackGo
         if (this.canAttack(target)) {
             this.resetCooldown();
 
-            if (this.mob instanceof FingerBearerEntity fingerBearer) {
-                fingerBearer.dispatcher.chargeUp();
-            }
+            ServerAnimationUtils.playSyncedAnimation(this.mob, FingerBearerEntity.CHARGE_UP_ANIM_ID, false);
 
             TickScheduler.schedule(this.mob.getWorld(), 17, () -> {
                 this.mob.swingHand(Hand.MAIN_HAND);

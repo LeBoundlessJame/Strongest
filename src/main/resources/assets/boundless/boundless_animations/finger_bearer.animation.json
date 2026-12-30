@@ -1,7 +1,7 @@
 {
 	"format_version": "1.8.0",
 	"animations": {
-		"walk": {
+		"finger_bearer_walk": {
 			"loop": true,
 			"anim_time_update": "query.anim_time + query.delta_time",
 			"animation_length": 1,
@@ -13,7 +13,7 @@
 				},
 				"Body": {
 					"rotation": {
-						"vector": [0, "-math.cos(query.anim_time * 360) * 1\n", 0]
+						"vector": [0, "-math.cos(query.anim_time * 360) * 1", 0]
 					}
 				},
 				"LeftArm": {
@@ -38,7 +38,7 @@
 				}
 			}
 		},
-		"charge_up": {
+		"finger_bearer_charge_up": {
 			"animation_length": 1.5,
 			"bones": {
 				"Body": {
