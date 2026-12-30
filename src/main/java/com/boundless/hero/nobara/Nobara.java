@@ -52,6 +52,7 @@ public class Nobara extends Hero {
 
     // Todo: this should probably be a passive ability
     private static void nailRegenerateHandler(LivingEntity user) {
+        if (user.getWorld().isClient) return;
         if (user.age % Nobara.CONFIG.nailRegenerationTime.get() != 0) return;
         if (ComponentUtils.getOr(user, StrawdollComponents.NAIL_COUNT, Nobara.CONFIG.nailCapacity.get()) >= Nobara.CONFIG.nailCapacity.get()) return;
         ComponentUtils.incrementInt(StrawdollComponents.NAIL_COUNT, user, 1);
