@@ -12,7 +12,8 @@ import com.boundless.hero.nobara.technique.components.StrawdollComponents;
 import com.boundless.loadouts.AbilityKey;
 import com.boundless.loadouts.AbilityLoadout;
 import com.boundless.registry.ConfigRegistry;
-import me.fzzyhmstrs.fzzy_config.config.ConfigSection;
+import com.boundless.util.ComponentUtils;
+import net.minecraft.entity.LivingEntity;
 
 public class Nobara extends Hero {
     public static NobaraConfig CONFIG = ConfigRegistry.HERO_CONFIG.nobara;
@@ -33,6 +34,7 @@ public class Nobara extends Hero {
                 .name("nobara")
                 .defaultAbilityLoadout(loadout)
                 .tickHandler(Hero::heroSprintHandler)
+                .tickHandler(Nobara::nailRegenerateHandler)
                 .modelIdentifier(BoundlessAPI.modelID("nobara"))
                 .textureIdentifier(BoundlessAPI.textureID("nobara"))
                 .tickHandler(Hero::onHeroTick)
@@ -46,5 +48,12 @@ public class Nobara extends Hero {
                 .build();
 
         this.registerHero();
+    }
+
+    // Todo: this should probably be a passive ability
+    private static void nailRegenerateHandler(LivingEntity user) {
+        if (user.age % Nobara.CONFIG.nailRegenerationTime.get() != 0) return;
+        if (ComponentUtils.getOr(user, StrawdollComponents.NAIL_COUNT, Nobara.CONFIG.nailCapacity.get()) >= Nobara.CONFIG.nailCapacity.get()) return;
+        ComponentUtils.incrementInt(StrawdollComponents.NAIL_COUNT, user, 1);
     }
 }
