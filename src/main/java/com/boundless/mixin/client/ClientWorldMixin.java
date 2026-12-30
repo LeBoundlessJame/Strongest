@@ -1,4 +1,4 @@
-package com.boundless.mixin;
+package com.boundless.mixin.client;
 
 import com.boundless.client.anims.BoundlessAnimManager;
 import net.minecraft.client.world.ClientWorld;

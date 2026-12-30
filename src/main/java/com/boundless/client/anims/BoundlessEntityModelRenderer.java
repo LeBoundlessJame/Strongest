@@ -1,6 +1,6 @@
 package com.boundless.client.anims;
 
-import com.boundless.util.RenderUtils;
+import com.boundless.client.util.RenderUtils;
 import com.zigythebird.playeranimcore.bones.PlayerAnimBone;
 import com.zigythebird.playeranimcore.loading.UniversalAnimLoader;
 import mod.azure.azurelib.common.model.AzBone;

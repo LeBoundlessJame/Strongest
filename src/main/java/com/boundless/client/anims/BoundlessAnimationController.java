@@ -56,7 +56,7 @@ public class BoundlessAnimationController extends AnimationController {
         PlayerAnimBone boneWithCorrectName;
         if ("body".equals(bone.getName())) {
             boneWithCorrectName = new AdvancedPlayerAnimBone("all");
-        } else if (!bone.getName().startsWith("_")) {
+        } else if (!bone.getName().startsWith("_") && !"all".equals(bone.getName())) {
             boneWithCorrectName = new AdvancedPlayerAnimBone("_" + bone.getName());
         }
         else {

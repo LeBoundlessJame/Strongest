@@ -1,4 +1,4 @@
-package com.boundless.mixin;
+package com.boundless.mixin.accessor;
 
 import org.spongepowered.asm.mixin.gen.Accessor;
 

@@ -1,6 +1,6 @@
 package com.boundless.client.anims;
 
-import com.boundless.mixin.WorldRendererAccessor;
+import com.boundless.mixin.accessor.WorldRendererAccessor;
 import com.zigythebird.playeranimcore.animation.AnimationController;
 import com.zigythebird.playeranimcore.molang.MolangLoader;
 import com.zigythebird.playeranimcore.molang.QueryBinding;
