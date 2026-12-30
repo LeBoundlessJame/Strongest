@@ -12,6 +12,7 @@ base {
 
 repositories {
 	mavenCentral()
+	mavenLocal()
 	maven { url = "https://api.modrinth.com/maven" }
 	maven {
 		name = "RedlanceMinecraft"

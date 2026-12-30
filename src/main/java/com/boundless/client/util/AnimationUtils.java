@@ -1,8 +1,9 @@
 package com.boundless.client.util;
 
 import com.boundless.BoundlessAPI;
-import com.zigythebird.playeranim.animation.PlayerAnimResources;
-import com.zigythebird.playeranim.animation.PlayerAnimationController;
+import com.boundless.client.anims.BoundlessAnimResources;
+import com.boundless.client.anims.BoundlessAnimationController;
+import com.boundless.client.anims.IBoundlessAnimatable;
 import com.zigythebird.playeranim.animation.layered.modifier.MirrorIfLeftHandModifier;
 import com.zigythebird.playeranim.api.PlayerAnimationAccess;
 import com.zigythebird.playeranim.api.PlayerAnimationFactory;
@@ -18,29 +19,29 @@ import com.zigythebird.playeranimcore.api.firstPerson.FirstPersonMode;
 import com.zigythebird.playeranimcore.easing.EasingType;
 import com.zigythebird.playeranimcore.enums.PlayState;
 import net.minecraft.client.network.AbstractClientPlayerEntity;
-import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.LivingEntity;
 import net.minecraft.util.Identifier;
 
-public class AnimationManager {
+public class AnimationUtils {
     public static final Identifier ABILITY_ANIMATION_LAYER_ID = BoundlessAPI.id("ability_anim_layer");
     public static final Identifier FADE_OUT_LAYER_ID = BoundlessAPI.id("fade_anim_layer");
 
     public static void init() {
         PlayerAnimationFactory.ANIMATION_DATA_FACTORY.registerFactory(ABILITY_ANIMATION_LAYER_ID, 3000,
-                player -> new PlayerAnimationController(player,
+                player -> new BoundlessAnimationController(player,
                         (controller, state, animSetter) -> PlayState.STOP
                 )
         );
 
-        PlayerAnimationFactory.ANIMATION_DATA_FACTORY.registerFactory(FADE_OUT_LAYER_ID, 1990,
+        PlayerAnimationFactory.ANIMATION_DATA_FACTORY.registerFactory(FADE_OUT_LAYER_ID, 2990,
                 player -> new AnimationContainer<>()
         );
     }
 
-    public static void playClientAnimation(PlayerEntity user, Identifier animation, float speed, boolean mirror, boolean repeatIfPlaying, boolean firstPersonFollowsCamera) {
-        if (!repeatIfPlaying && animationAlreadyPlaying(user, animation)) return;
+    public static void playClientAnimation(LivingEntity entity, Identifier animation, float speed, boolean mirror, boolean repeatIfPlaying, boolean firstPersonFollowsCamera) {
+        if (!repeatIfPlaying && animationAlreadyPlaying(entity, animation)) return;
 
-        PlayerAnimationController abilityAnimationController = getAbilityLayer(user);
+        BoundlessAnimationController abilityAnimationController = getAbilityLayer(entity);
         abilityAnimationController.removeAllModifiers();
         abilityAnimationController.addModifierBefore(new SpeedModifier(speed));
         if (mirror)
@@ -56,40 +57,47 @@ public class AnimationManager {
         abilityAnimationController.replaceAnimationWithFade(AbstractFadeModifier.standardFadeIn(5, EasingType.EASE_IN_OUT_SINE), animation);
     }
 
-    public static boolean animationAlreadyPlaying(PlayerEntity user, Identifier identifier) {
-        var animationController = getAbilityLayer(user);
-        return animationController.isActive() && animationController.getCurrentAnimationInstance() == PlayerAnimResources.getAnimation(identifier);
+    public static boolean animationAlreadyPlaying(LivingEntity entity, Identifier identifier) {
+        var animationController = getAbilityLayer(entity);
+        return animationController.isActive() && animationController.getCurrentAnimationInstance() == BoundlessAnimResources.getAnimation(identifier);
     }
 
-    public static void stopAnimationWithFadeIfPresent(PlayerEntity user, Identifier animation) {
-        PlayerAnimationController abilityLayer = getAbilityLayer(user);
-        if (abilityLayer.isActive() && PlayerAnimResources.getAnimation(animation) == abilityLayer.getCurrentAnimationInstance()) {
-            stopAnimationWithFade(user);
+    public static void stopAnimationWithFadeIfPresent(LivingEntity entity, Identifier animation) {
+        BoundlessAnimationController abilityLayer = getAbilityLayer(entity);
+        if (abilityLayer.isActive() && BoundlessAnimResources.getAnimation(animation) == abilityLayer.getCurrentAnimationInstance()) {
+            stopAnimationWithFade(entity);
         }
     }
 
     // TODO Surely I can add a simpler and better way to do this built into PAL...
-    public static void stopAnimationWithFade(PlayerEntity user) {
-        PlayerAnimationController abilityLayer = getAbilityLayer(user);
+    public static void stopAnimationWithFade(LivingEntity entity) {
+        BoundlessAnimationController abilityLayer = getAbilityLayer(entity);
         if (!abilityLayer.isActive()) return;
         AnimationSnapshot snapshot = abilityLayer.getAnimationSnapshot();
         abilityLayer.stop();
-        AnimationContainer fadeContainer = (AnimationContainer<?>) PlayerAnimationAccess.getPlayerAnimationLayer((AbstractClientPlayerEntity) user, FADE_OUT_LAYER_ID);
-        ModifierLayer<?> fadeLayer = new ModifierLayer<>();
-        AbstractFadeModifier fadeModifier = AbstractFadeModifier.standardFadeIn(5, EasingType.EASE_IN_OUT_CIRC);
-        if (fadeContainer.isActive()) {
-            AnimationStack animStack = new AnimationStack();
-            animStack.addAnimLayer(0, fadeContainer.getAnim());
-            animStack.addAnimLayer(1, snapshot);
-            fadeModifier.setTransitionAnimation(animStack);
+        // TODO Make this work with non-player entities
+        if (entity instanceof AbstractClientPlayerEntity player) {
+            AnimationContainer fadeContainer = (AnimationContainer<?>) PlayerAnimationAccess.getPlayerAnimationLayer(player, FADE_OUT_LAYER_ID);
+            ModifierLayer<?> fadeLayer = new ModifierLayer<>();
+            AbstractFadeModifier fadeModifier = AbstractFadeModifier.standardFadeIn(5, EasingType.EASE_IN_OUT_CIRC);
+            if (fadeContainer.isActive()) {
+                AnimationStack animStack = new AnimationStack();
+                animStack.addAnimLayer(0, fadeContainer.getAnim());
+                animStack.addAnimLayer(1, snapshot);
+                fadeModifier.setTransitionAnimation(animStack);
+            } else
+                fadeModifier.setTransitionAnimation(snapshot);
+            fadeLayer.addModifierLast(fadeModifier);
+            fadeContainer.setAnim(fadeLayer);
         }
-        else
-            fadeModifier.setTransitionAnimation(snapshot);
-        fadeLayer.addModifierLast(fadeModifier);
-        fadeContainer.setAnim(fadeLayer);
     }
 
-    public static PlayerAnimationController getAbilityLayer(PlayerEntity user) {
-        return (PlayerAnimationController) PlayerAnimationAccess.getPlayerAnimationLayer((AbstractClientPlayerEntity) user, ABILITY_ANIMATION_LAYER_ID);
+    public static BoundlessAnimationController getAbilityLayer(LivingEntity entity) {
+        if (entity instanceof AbstractClientPlayerEntity player)
+            return (BoundlessAnimationController) PlayerAnimationAccess.getPlayerAnimationLayer(player, ABILITY_ANIMATION_LAYER_ID);
+        if (entity instanceof IBoundlessAnimatable animatable) {
+            return (BoundlessAnimationController) animatable.getBoundlessAnimManager().getLayer(ABILITY_ANIMATION_LAYER_ID);
+        }
+        return null;
     }
 }

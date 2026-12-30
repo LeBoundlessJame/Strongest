@@ -1,10 +1,11 @@
 package com.boundless.entity.finger_bearer;
 
-import com.boundless.entity.divine_dogs.goals.DivineDogMeleeGoal;
+import com.boundless.BoundlessAPI;
+import com.boundless.client.anims.*;
+import com.boundless.client.util.AnimationUtils;
 import com.boundless.entity.divine_dogs.goals.SorcererMeleeGoal;
-import com.boundless.entity.divine_dogs.kuro.DivineDogDispatcher;
-import lombok.Getter;
-import lombok.Setter;
+import com.zigythebird.playeranimcore.animation.RawAnimation;
+import com.zigythebird.playeranimcore.enums.PlayState;
 import mod.azure.azurelib.common.util.MoveAnalysis;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
@@ -19,19 +20,46 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.text.Text;
+import net.minecraft.util.Identifier;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
-public class FingerBearerEntity extends HostileEntity {
+public class FingerBearerEntity extends HostileEntity implements IBoundlessAnimatable {
+    public static final Identifier CHARGE_UP_ANIM_ID = BoundlessAPI.id("finger_bearer_charge_up");
+    // TODO Bring this back
+//    public static final RawAnimation WALK_ANIM = BoundlessRawAnimationBuilder.begin().thenLoop(BoundlessAPI.id("finger_bearer_walk")).build();
+
     public final MoveAnalysis moveAnalysis;
-    public final FingerBearerDispatcher dispatcher;
+    public final BoundlessAnimManager animManager;
 
     private final ServerBossBar bossBar = (ServerBossBar)new ServerBossBar(this.getDisplayName(), BossBar.Color.RED, BossBar.Style.PROGRESS).setDarkenSky(false);
 
     public FingerBearerEntity(EntityType<? extends HostileEntity> entityType, World world) {
         super(entityType, world);
-        this.dispatcher = new FingerBearerDispatcher(this);
         this.moveAnalysis = new MoveAnalysis(this);
+
+        if (world.isClient) {
+            this.animManager = new BoundlessAnimManager(this);
+            initAnimations();
+        }
+        else
+            animManager = null;
+    }
+
+    public void initAnimations() {
+        this.animManager.addAnimLayer(AnimationUtils.ABILITY_ANIMATION_LAYER_ID, 3000, new BoundlessAnimationController(this,
+                (controller, state, animSetter) -> PlayState.STOP
+        ));
+
+        // TODO State machine thingy beyond fucked, so imma just fix this later
+//        this.animManager.addAnimLayer(0, new BoundlessAnimationController(this,
+//                (controller, state, animSetter) -> {
+//                    if (state.isMovingLenient()) {
+//                        return animSetter.setAnimation(RawAnimation.begin().thenLoop(BoundlessAnimResources.getAnimation(BoundlessAPI.id("finger_bearer_walk"))));
+//                    }
+//                    return PlayState.STOP;
+//                }
+//        ));
     }
 
     @Override
@@ -85,13 +113,6 @@ public class FingerBearerEntity extends HostileEntity {
     public void tick() {
         super.tick();
         this.moveAnalysis.update();
-        this.animationTick();
-    }
-
-    private void animationTick() {
-        if (!this.getWorld().isClient) return;
-
-        this.dispatcher.walk();
     }
 
     public static DefaultAttributeContainer.Builder createAttributes() {
@@ -102,5 +123,10 @@ public class FingerBearerEntity extends HostileEntity {
                 .add(EntityAttributes.GENERIC_SCALE, 1.2)
                 .add(EntityAttributes.GENERIC_FOLLOW_RANGE, 64)
                 .add(EntityAttributes.GENERIC_SAFE_FALL_DISTANCE, 64);
+    }
+
+    @Override
+    public BoundlessAnimManager getBoundlessAnimManager() {
+        return this.animManager;
     }
 }

@@ -1,7 +1,7 @@
 package com.boundless.networking.payloads;
 
 import com.boundless.networking.PayloadRegistry;
-import com.boundless.client.util.AnimationManager;
+import com.boundless.client.util.AnimationUtils;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.network.RegistryByteBuf;
@@ -25,7 +25,7 @@ public record AnimationStopPayload(UUID user, Identifier animation) implements C
         if (user == null || context.client() == null) return;
 
         context.client().execute(() -> {
-            AnimationManager.stopAnimationWithFadeIfPresent(user, payload.animation);
+            AnimationUtils.stopAnimationWithFadeIfPresent(user, payload.animation);
         });
     }
 
