@@ -2,6 +2,7 @@ package com.boundless.registry;
 
 import com.boundless.combat.CombatAbilities;
 import com.boundless.hero.api.Hero;
+import com.boundless.hero.finger_bearer.FingerBearer;
 import com.boundless.hero.inumaki.Inumaki;
 import com.boundless.hero.megumi.Megumi;
 import com.boundless.hero.nanami.Nanami;
@@ -21,5 +22,6 @@ public class HeroRegistry {
     public static Hero SUKUNA = new Sukuna();
     public static Hero INUMAKI = new Inumaki();
     public static Hero NOBARA = new Nobara();
+    public static Hero FINGER_BEARER = new FingerBearer();
     public static void initialize() {}
 }

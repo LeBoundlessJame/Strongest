@@ -2,6 +2,7 @@ package com.boundless.loadouts;
 
 import com.boundless.ability.AbilityEntry;
 import com.boundless.ability.Ability;
+import com.boundless.components.AbilityLoadoutComponent;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.Identifier;
 

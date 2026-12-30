@@ -1,10 +1,10 @@
 package com.boundless.entity.gama;
 
 import com.boundless.entity.gama.goals.ToadLeapGoal;
-import com.boundless.entity.grapple.GrappleEntity;
+import com.boundless.entity.ability.GrappleEntity;
 import com.boundless.registry.EntityRegistry;
 import com.boundless.registry.StatusEffectRegistry;
-import com.boundless.util.TenShadowsShikigami;
+import com.boundless.interfaces.TenShadowsShikigami;
 import lombok.Getter;
 import lombok.Setter;
 import mod.azure.azurelib.common.util.MoveAnalysis;

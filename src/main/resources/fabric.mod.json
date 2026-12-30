@@ -19,7 +19,7 @@
 			"com.boundless.BoundlessAPI"
 		],
 		"client": [
-			"com.boundless.BoundlessAPIClient"
+          "com.boundless.client.BoundlessAPIClient"
 		],
 		"fabric-datagen": [
 			"com.boundless.BoundlessAPIDataGenerator"

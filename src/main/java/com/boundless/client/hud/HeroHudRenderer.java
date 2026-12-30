@@ -1,6 +1,5 @@
 package com.boundless.client.hud;
 
-import com.boundless.gui.HeroHUD;
 import com.boundless.hero.api.HeroData;
 import com.boundless.util.HeroUtils;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;

@@ -1,21 +1,25 @@
 package com.boundless.registry;
 
-import com.boundless.client.RenderParameters;
-import com.boundless.entity.hero_action.HeroActionEntity;
+import com.boundless.entity.ability.HeroActionEntity;
+import net.minecraft.client.render.VertexConsumerProvider;
+import net.minecraft.client.util.math.MatrixStack;
 
 import java.util.HashMap;
-import java.util.function.BiConsumer;
 
 public class RenderLogicRegistry {
-    public static HashMap<String, BiConsumer<HeroActionEntity, RenderParameters>> CUSTOM_RENDER_LOGIC = new HashMap<>();
+    public static HashMap<String, RenderInterface> CUSTOM_RENDER_LOGIC = new HashMap<>();
 
-    public static void addRenderEntry(String ID, BiConsumer<HeroActionEntity, RenderParameters> entry) {
+    public static void addRenderEntry(String ID, RenderInterface entry) {
         CUSTOM_RENDER_LOGIC.put(ID, entry);
     }
 
-    public static BiConsumer<HeroActionEntity, RenderParameters> getRenderEntry(String ID) {
+    public static RenderInterface getRenderEntry(String ID) {
         return CUSTOM_RENDER_LOGIC.get(ID);
     }
 
     public static void initialize() {}
+
+    public interface RenderInterface {
+        void render(HeroActionEntity user, float yaw, float tickDelta, MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light);
+    }
 }

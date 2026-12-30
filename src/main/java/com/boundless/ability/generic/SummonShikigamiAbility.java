@@ -3,7 +3,7 @@ package com.boundless.ability.generic;
 import com.boundless.BoundlessAPI;
 import com.boundless.ability.Ability;
 import com.boundless.mechanics.ShikigamiManager;
-import com.boundless.util.Shikigami;
+import com.boundless.interfaces.Shikigami;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.passive.TameableEntity;
 import net.minecraft.entity.LivingEntity;
