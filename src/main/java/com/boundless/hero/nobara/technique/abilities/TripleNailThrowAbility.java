@@ -3,6 +3,7 @@ package com.boundless.hero.nobara.technique.abilities;
 import com.boundless.BoundlessAPI;
 import com.boundless.ability.Ability;
 import com.boundless.entity.ability.NailEntity;
+import com.boundless.hero.nobara.Nobara;
 import com.boundless.hero.nobara.technique.components.StrawdollComponents;
 import com.boundless.registry.DataComponentRegistry;
 import com.boundless.util.TickScheduler;
@@ -20,7 +21,7 @@ import java.util.List;
 public class TripleNailThrowAbility extends Ability {
     @Override
     public void activate(LivingEntity user) {
-        if (ComponentUtils.getOrSet(user, StrawdollComponents.NAIL_COUNT, 18) < 3) return;
+        if (ComponentUtils.getOrSet(user, StrawdollComponents.NAIL_COUNT, Nobara.CONFIG.nailCapacity.get()) < 3) return;
 
         ComponentUtils.incrementInt(DataComponentRegistry.ATTACK_COUNT, user, 1);
         int attackCount = HeroUtils.getHeroStack(user).getOrDefault(DataComponentRegistry.ATTACK_COUNT, 0);
@@ -46,11 +47,11 @@ public class TripleNailThrowAbility extends Ability {
     }
 
     public long getCooldown(LivingEntity user) {
-        return 240;
+        return Nobara.CONFIG.cooldownConfig.tripleNailThrow.get();
     }
 
     public int getCost(LivingEntity user) {
-        return 300;
+        return Nobara.CONFIG.costConfig.tripleNailThrow.get();
     }
 
     public Text getDisplayText(LivingEntity userEntity) {

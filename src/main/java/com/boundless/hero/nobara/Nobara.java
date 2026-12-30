@@ -6,12 +6,17 @@ import com.boundless.combat.attack_modifiers.BlackFlashModifier;
 import com.boundless.combat.attack_modifiers.ResonanceTrackingModifier;
 import com.boundless.hero.api.Hero;
 import com.boundless.hero.api.HeroData;
+import com.boundless.hero.nobara.technique.NobaraConfig;
 import com.boundless.hero.nobara.technique.StrawdollTechnique;
 import com.boundless.hero.nobara.technique.components.StrawdollComponents;
 import com.boundless.loadouts.AbilityKey;
 import com.boundless.loadouts.AbilityLoadout;
+import com.boundless.registry.ConfigRegistry;
+import me.fzzyhmstrs.fzzy_config.config.ConfigSection;
 
 public class Nobara extends Hero {
+    public static NobaraConfig CONFIG = ConfigRegistry.HERO_CONFIG.nobara;
+
     public Nobara() {
         StrawdollComponents.initialize();
 
@@ -34,8 +39,8 @@ public class Nobara extends Hero {
                 .maxCursedEnergy(15000)
                 .blackFlashChance(0.04f)
                 .blackFlashDamageMultiplier(2.0f)
-                .meleeStrength(22)
-                .bonus_health(680)
+                .meleeStrength(CONFIG.meleeStrength.get())
+                .bonus_health(CONFIG.health.get())
                 .attackModifier(new BlackFlashModifier())
                 .attackModifier(new ResonanceTrackingModifier())
                 .build();

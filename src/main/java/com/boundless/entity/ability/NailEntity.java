@@ -1,6 +1,7 @@
 package com.boundless.entity.ability;
 
 import com.boundless.BoundlessAPI;
+import com.boundless.hero.nobara.Nobara;
 import com.boundless.hero.nobara.technique.components.CursedNailData;
 import com.boundless.hero.nobara.technique.components.StrawdollComponents;
 import com.boundless.registry.EntityRegistry;
@@ -67,7 +68,7 @@ public class NailEntity extends PersistentProjectileEntity {
 
     @Override
     public double getDamage() {
-        return 20;
+        return Nobara.CONFIG.damageConfig.nailExplosion.get();
     }
 
     @Override

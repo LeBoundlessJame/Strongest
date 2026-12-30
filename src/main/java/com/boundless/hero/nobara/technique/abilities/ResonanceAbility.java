@@ -3,6 +3,7 @@ package com.boundless.hero.nobara.technique.abilities;
 
 import com.boundless.BoundlessAPI;
 import com.boundless.ability.Ability;
+import com.boundless.hero.nobara.Nobara;
 import com.boundless.hero.nobara.technique.components.ResonanceData;
 import com.boundless.hero.nobara.technique.components.StrawdollComponents;
 import com.boundless.registry.DataComponentRegistry;
@@ -47,8 +48,8 @@ public class ResonanceAbility extends Ability {
                     if (target instanceof LivingEntity livingEntity) {
                         SoundUtils.playSound(user, SoundRegistry.RATIO_IMPACT_2, 20, 21);
                         SoundUtils.playSound(user, SoundRegistry.RATIO_IMPACT_1, 10, 11);
-                        // Todo: make this scale instead, based on entity max health
-                        livingEntity.damage(target.getDamageSources().mobAttack(user), livingEntity.getMaxHealth() * 0.3f);
+
+                        livingEntity.damage(target.getDamageSources().mobAttack(user), getResonanceDamage(livingEntity));
 
                         user.addStatusEffect(new StatusEffectInstance(StatusEffectRegistry.INVERT, 3, 0, true, false, false));
                         // TODO: FIX ASAP CameraUtils.playCameraShake(user);
@@ -68,16 +69,16 @@ public class ResonanceAbility extends Ability {
         return BoundlessAPI.id("resonance");
     }
 
-    public float getDamage(LivingEntity user) {
-        return 20;
+    public float getResonanceDamage(LivingEntity target) {
+        return Nobara.CONFIG.damageConfig.resonance.get() + (target.getMaxHealth() * Nobara.CONFIG.damageConfig.resonanceMaxHealthPercentage.get());
     }
 
     public int getCost(LivingEntity user) {
-        return 1000;
+        return Nobara.CONFIG.costConfig.resonance.get();
     }
 
     public long getCooldown(LivingEntity user) {
-        return 300;
+        return Nobara.CONFIG.cooldownConfig.resonance.get();
     }
 
     public Text getDisplayText(LivingEntity userEntity) {

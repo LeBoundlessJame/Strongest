@@ -4,7 +4,6 @@ import com.boundless.util.ConfigUtils;
 import me.fzzyhmstrs.fzzy_config.config.ConfigSection;
 import me.fzzyhmstrs.fzzy_config.validation.number.ValidatedFloat;
 import me.fzzyhmstrs.fzzy_config.validation.number.ValidatedInt;
-import me.fzzyhmstrs.fzzy_config.validation.number.ValidatedNumber;
 
 public class NobaraConfig extends ConfigSection {
     public NobaraConfig() {

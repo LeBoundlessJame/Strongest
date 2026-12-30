@@ -4,6 +4,7 @@ package com.boundless.hero.nobara.technique.abilities;
 import com.boundless.BoundlessAPI;
 import com.boundless.ability.Ability;
 import com.boundless.entity.ability.NailEntity;
+import com.boundless.hero.nobara.Nobara;
 import com.boundless.hero.nobara.technique.components.CursedNailData;
 import com.boundless.hero.nobara.technique.components.StrawdollComponents;
 import com.boundless.registry.DataComponentRegistry;
@@ -51,7 +52,7 @@ public class HairpinAbility extends Ability {
                 CursedNailData nail = nailIterator.next();
 
                 if (!nail.isExpired(user.getWorld().getTime())) {
-                    damage += 7.5f;
+                    damage += Nobara.CONFIG.damageConfig.damagePerNail.get();
                 } else {
                     nailIterator.remove();
                 }
@@ -91,11 +92,11 @@ public class HairpinAbility extends Ability {
     }
 
     public int getCost(LivingEntity user) {
-        return 200;
+        return Nobara.CONFIG.costConfig.hairpin.get();
     }
 
     public long getCooldown(LivingEntity user) {
-        return 20;
+        return Nobara.CONFIG.cooldownConfig.hairpin.get();
     }
 
     public Text getDisplayText(LivingEntity userEntity) {
