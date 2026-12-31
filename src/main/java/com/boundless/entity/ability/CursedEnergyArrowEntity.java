@@ -53,10 +53,10 @@ public class CursedEnergyArrowEntity extends PersistentProjectileEntity {
 
     public void detonate() {
         if (this.getOwner() == null) return;
-        PlayerEntity owner = (PlayerEntity) this.getOwner();
+        LivingEntity owner = (LivingEntity) this.getOwner();
 
         List<LivingEntity> targets = AOEUtils.getTargetsInRadius(owner, this.getWorld(), this.getPos(), explosionRadius, entity -> true);
-        targets.forEach(target -> target.damage(target.getDamageSources().playerAttack(owner), (float) this.getDamage()));
+        targets.forEach(target -> target.damage(target.getDamageSources().mobAttack(owner), (float) this.getDamage()));
 
         SoundUtils.playSound(this, SoundRegistry.ENERGY_IMPACT_HEAVY, 10, 11);
         EffekUtils.playRandomRotatedEffect(BoundlessAPI.id("yellow_cursed_energy_impact"), this, this.getPos().add(0, 0, 0), new Vec3d(0.35, 0.35, 0.35));

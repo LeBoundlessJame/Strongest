@@ -34,7 +34,7 @@ public class TechniqueUserEntity extends PathAwareEntity implements TechniqueUse
     protected void initGoals() {
         this.goalSelector.add(1, new SwimGoal(this));
         this.goalSelector.add(1, new SorcererRangedGoal<>(this));
-        this.goalSelector.add(2, new SorcererMeleeGoal<>(this, 1.0, true));
+        //this.goalSelector.add(2, new SorcererMeleeGoal<>(this, 1.0, true));
         this.goalSelector.add(8, new WanderAroundFarGoal(this, 1.0));
         this.goalSelector.add(10, new LookAtEntityGoal(this, PlayerEntity.class, 8.0F));
         this.goalSelector.add(10, new LookAroundGoal(this));

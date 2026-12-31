@@ -13,6 +13,8 @@ public class AttackResolver {
         // Todo: Might want to attack modifiers component based in the future or something
         // Todo: so that yuta can steal ratio attack modifier or MBA or something
         HeroData heroData = HeroUtils.getHeroData(user);
+        if (heroData == null || heroData.getAttackModifiers().isEmpty()) return new AttackContext(List.of());
+
         List<AttackModifier> activeModifiers = new ArrayList<>();
 
         for (AttackModifier modifier: heroData.getAttackModifiers()) {
