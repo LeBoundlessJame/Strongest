@@ -21,7 +21,20 @@ public class SorcererRangedGoal<T extends PathAwareEntity & TechniqueUser> exten
     }
 
     @Override
+    public boolean shouldContinue() {
+        return false;
+    }
+
+    @Override
+    public void stop() {
+        super.stop();
+        this.entity.setAttacking(false);
+    }
+
+    @Override
     public void start() {
+        this.entity.setAttacking(true);
+
         for (Ability ability: this.entity.getAbilities()) {
             System.out.println(String.valueOf("Using ability: " + ability.getId().toString()));
             ability.activate(this.entity);
