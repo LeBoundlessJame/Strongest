@@ -8,7 +8,11 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 
+import java.util.HashSet;
+
 public abstract class Ability {
+    public HashSet<Identifier> tags = new HashSet<>();
+
     public abstract void activate(LivingEntity user);
     public abstract Identifier getId();
     public Text getDisplayText(LivingEntity user) { return null; }
@@ -38,5 +42,17 @@ public abstract class Ability {
 
     public int getCost(LivingEntity user) {
         return 0;
+    }
+
+    public void addTag(Identifier tag) {
+        this.tags.add(tag);
+    }
+
+    public void removeTag(Identifier tag) {
+        this.tags.remove(tag);
+    }
+
+    public boolean hasTag(Identifier tag) {
+        return this.tags.contains(tag);
     }
 }

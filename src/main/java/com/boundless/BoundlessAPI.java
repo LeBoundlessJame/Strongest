@@ -3,6 +3,7 @@ package com.boundless;
 import com.boundless.ability.Grab;
 import com.boundless.networking.PayloadRegistry;
 import com.boundless.registry.*;
+import com.boundless.tags.TagRegistry;
 import com.boundless.util.TickScheduler;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -16,6 +17,7 @@ public class BoundlessAPI implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		TagRegistry.initialize();
         ItemRegistry.initialize();
 		RenderLogicRegistry.initialize();
 		ConfigRegistry.initialize();
