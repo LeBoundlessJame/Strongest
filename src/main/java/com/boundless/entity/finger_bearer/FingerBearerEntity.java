@@ -3,6 +3,7 @@ package com.boundless.entity.finger_bearer;
 import com.boundless.entity.divine_dogs.goals.DivineDogMeleeGoal;
 import com.boundless.entity.divine_dogs.goals.SorcererMeleeGoal;
 import com.boundless.entity.divine_dogs.kuro.DivineDogDispatcher;
+import com.boundless.entity.sorcerer.TechniqueUserEntity;
 import lombok.Getter;
 import lombok.Setter;
 import mod.azure.azurelib.common.util.MoveAnalysis;
@@ -13,8 +14,8 @@ import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.boss.BossBar;
 import net.minecraft.entity.boss.ServerBossBar;
-import net.minecraft.entity.mob.HostileEntity;
 import net.minecraft.entity.mob.MobEntity;
+import net.minecraft.entity.mob.PathAwareEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -22,13 +23,13 @@ import net.minecraft.text.Text;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
-public class FingerBearerEntity extends HostileEntity {
+public class FingerBearerEntity extends TechniqueUserEntity {
     public final MoveAnalysis moveAnalysis;
     public final FingerBearerDispatcher dispatcher;
 
     private final ServerBossBar bossBar = (ServerBossBar)new ServerBossBar(this.getDisplayName(), BossBar.Color.RED, BossBar.Style.PROGRESS).setDarkenSky(false);
 
-    public FingerBearerEntity(EntityType<? extends HostileEntity> entityType, World world) {
+    public FingerBearerEntity(EntityType<? extends TechniqueUserEntity> entityType, World world) {
         super(entityType, world);
         this.dispatcher = new FingerBearerDispatcher(this);
         this.moveAnalysis = new MoveAnalysis(this);
@@ -36,17 +37,7 @@ public class FingerBearerEntity extends HostileEntity {
 
     @Override
     protected void initGoals() {
-        this.goalSelector.add(1, new SwimGoal(this));
-        this.goalSelector.add(2, new SorcererMeleeGoal<>(this, 1.0, true));
-        this.goalSelector.add(8, new WanderAroundFarGoal(this, 1.0));
-        this.goalSelector.add(10, new LookAtEntityGoal(this, PlayerEntity.class, 8.0F));
-        this.goalSelector.add(10, new LookAroundGoal(this));
-        this.targetSelector.add(3, new RevengeGoal(this).setGroupRevenge());
-        this.targetSelector.add(4, new ActiveTargetGoal<>(this, PlayerEntity.class, 10, true, false, this::shouldAngerAt));
-    }
-
-    public boolean shouldAngerAt(LivingEntity entity) {
-        return true;
+        super.initGoals();
     }
 
     @Override
