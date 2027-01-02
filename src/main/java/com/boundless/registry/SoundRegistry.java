@@ -32,8 +32,7 @@ public class SoundRegistry {
     public static SoundEvent DIVERGENT_IMPACT = registerSoundEvent(BoundlessAPI.id("divergent_impact"));
 
     public static SoundEvent registerSoundEvent(Identifier identifier) {
-        Registry.register(Registries.SOUND_EVENT, identifier, SoundEvent.of(identifier));
-        return SoundEvent.of(identifier);
+        return Registry.register(Registries.SOUND_EVENT, identifier, SoundEvent.of(identifier));
     }
 
     public static void initialize() {}
